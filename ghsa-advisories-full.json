@@ -9529,8 +9529,8 @@
       "score": 5.9
     },
     "epss": {
-      "percentage": 0.00423,
-      "percentile": 0.28267
+      "percentage": 0.00451,
+      "percentile": 0.31079
     }
   },
   {
@@ -9639,8 +9639,8 @@
       "score": 9.8
     },
     "epss": {
-      "percentage": 0.00575,
-      "percentile": 0.41326
+      "percentage": 0.00613,
+      "percentile": 0.43596
     }
   },
   {
@@ -9846,8 +9846,8 @@
       "score": 7.5
     },
     "epss": {
-      "percentage": 0.00921,
-      "percentile": 0.58516
+      "percentage": 0.00981,
+      "percentile": 0.61109
     }
   },
   {
@@ -9957,8 +9957,8 @@
       "score": 6.5
     },
     "epss": {
-      "percentage": 0.00533,
-      "percentile": 0.38503
+      "percentage": 0.00568,
+      "percentile": 0.40938
     }
   },
   {
@@ -10067,8 +10067,8 @@
       "score": 5.5
     },
     "epss": {
-      "percentage": 0.00549,
-      "percentile": 0.39521
+      "percentage": 0.00585,
+      "percentile": 0.41943
     }
   },
   {
@@ -10829,8 +10829,8 @@
       "score": 7.5
     },
     "epss": {
-      "percentage": 0.00521,
-      "percentile": 0.37539
+      "percentage": 0.00536,
+      "percentile": 0.38716
     }
   }
 ]
