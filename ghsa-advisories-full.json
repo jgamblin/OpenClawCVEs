@@ -4466,7 +4466,7 @@
     },
     "epss": {
       "percentage": 0.00215,
-      "percentile": 0.126
+      "percentile": 0.12487
     }
   },
   {
@@ -9958,7 +9958,7 @@
     },
     "epss": {
       "percentage": 0.00383,
-      "percentile": 0.34543
+      "percentile": 0.34494
     }
   },
   {
@@ -10372,7 +10372,7 @@
     },
     "epss": {
       "percentage": 0.01051,
-      "percentile": 0.65227
+      "percentile": 0.6552
     }
   },
   {
