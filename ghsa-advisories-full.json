@@ -5537,7 +5537,7 @@
     },
     "epss": {
       "percentage": 0.00171,
-      "percentile": 0.06798
+      "percentile": 0.06468
     }
   },
   {
@@ -5680,7 +5680,7 @@
     },
     "epss": {
       "percentage": 0.0021,
-      "percentile": 0.11873
+      "percentile": 0.11468
     }
   },
   {
@@ -6251,7 +6251,7 @@
     },
     "epss": {
       "percentage": 0.00188,
-      "percentile": 0.08826
+      "percentile": 0.08455
     }
   },
   {
@@ -6572,7 +6572,7 @@
     },
     "epss": {
       "percentage": 0.0026,
-      "percentile": 0.18975
+      "percentile": 0.18489
     }
   },
   {
@@ -6671,7 +6671,7 @@
     },
     "epss": {
       "percentage": 0.0021,
-      "percentile": 0.11873
+      "percentile": 0.11468
     }
   },
   {
@@ -10068,7 +10068,7 @@
     },
     "epss": {
       "percentage": 0.00319,
-      "percentile": 0.26871
+      "percentile": 0.26474
     }
   },
   {
