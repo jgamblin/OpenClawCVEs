@@ -1,16 +1,23 @@
 # 📁 OpenClaw — Full Security Advisory List
 
-> Complete listing of all 211 security advisories tracked for [OpenClaw](https://github.com/openclaw/openclaw).
+> Complete listing of all 205 security advisories tracked for [OpenClaw](https://github.com/openclaw/openclaw).
 > For the summary dashboard, see the [main README](README.md).
 
-<sub>Last updated: 2026-12-22 13:42 UTC</sub>
+<sub>Last updated: 2026-12-22 22:50 UTC</sub>
 
 ---
 
-## GHSAs with CVE IDs (60)
+## GHSAs with CVE IDs (67)
 
 | GHSA | CVE | Severity | Title | Packages | Fixed in | Published |
 |------|-----|----------|-------|----------|----------|-----------|
+| [GHSA-4pqj-3c56-5fqq](https://github.com/advisories/GHSA-4pqj-3c56-5fqq) | CVE-2026-59261 | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | OpenClaw : Workspace dotenv files could override provider credentials | npm/openclaw | 2026.5.28 | 2026-12-22 |
+| [GHSA-crg9-c62w-j2p5](https://github.com/advisories/GHSA-crg9-c62w-j2p5) | CVE-2026-100597 | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | OpenClaw : OpenShell filesystem mutations could race path validation | npm/openclaw | 2026.7.1 | 2026-12-22 |
+| [GHSA-q9j5-4xr6-xqqw](https://github.com/advisories/GHSA-q9j5-4xr6-xqqw) | CVE-2026-100593 | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | OpenClaw: Group activation changes could omit owner authorization | npm/openclaw | 2026.7.1 | 2026-12-22 |
+| [GHSA-8xxh-v4vc-qvm4](https://github.com/advisories/GHSA-8xxh-v4vc-qvm4) | CVE-2026-100580 | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | OpenClaw : Cron tool could accept mixed-case command payloads | npm/openclaw | 2026.7.1 | 2026-12-22 |
+| [GHSA-4wvr-f35r-f8w4](https://github.com/advisories/GHSA-4wvr-f35r-f8w4) | CVE-2026-100579 | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | OpenClaw : message.action could trust spoofed requester provenance | npm/openclaw | 2026.7.1 | 2026-12-22 |
+| [GHSA-72p2-79fg-pvph](https://github.com/advisories/GHSA-72p2-79fg-pvph) | CVE-2026-100574 | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | OpenClaw: Trusted-host DNS checks could admit unspecified addresses | npm/openclaw | 2026.8.1 | 2026-12-22 |
+| [GHSA-5mrc-77hj-xjxv](https://github.com/advisories/GHSA-5mrc-77hj-xjxv) | CVE-2026-100570 | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | OpenClaw: Workspace Cloud SDK arguments could execute code during Gmail setup | npm/openclaw | 2026.8.1 | 2026-12-22 |
 | [GHSA-3x84-qq85-fj65](https://github.com/advisories/GHSA-3x84-qq85-fj65) | CVE-2026-62197 | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | OpenClaw: Browser CDP discovery could accept blocked WebSocket URLs | npm/openclaw | 2026.6.6 | 2026-10-21 |
 | [GHSA-j472-gf56-x589](https://github.com/advisories/GHSA-j472-gf56-x589) | CVE-2026-53836 | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | OpenClaw: PowerShell encoded-command aliases could miss exec allowlist checks | npm/openclaw | 2026.5.12 | 2026-07-02 |
 | [GHSA-7hxm-f538-3xp6](https://github.com/advisories/GHSA-7hxm-f538-3xp6) | CVE-2026-53811 | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | OpenClaw: Matrix allowFrom could bind to mutable display names | npm/openclaw | 2026.5.7 | 2026-07-02 |
@@ -74,13 +81,12 @@
 
 ---
 
-## GHSAs Without CVE — Potential Future CVEs (53)
+## GHSAs Without CVE — Potential Future CVEs (46)
 
 | GHSA | Severity | Title | CWEs | Fixed in | Published |
 |------|----------|-------|------|----------|-----------|
 | [GHSA-w4v6-g3wm-w36c](https://github.com/advisories/GHSA-w4v6-g3wm-w36c) | ![Critical](https://img.shields.io/badge/CRITICAL-8b0000?style=flat-square) | OpenClaw: QQBot admin commands could skip DM-only and allowFrom policy | CWE-863 | 2026.4.29 | 2026-07-02 |
 | [GHSA-r2c6-8jc8-g32w](https://github.com/advisories/GHSA-r2c6-8jc8-g32w) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: 1-Click RCE via Authentication Token Exfiltration From gatewayUrl | CWE-669 | 2026.1.29 | 2026-02-02 |
-| [GHSA-ffhm-8fwq-7q27](https://github.com/advisories/GHSA-ffhm-8fwq-7q27) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: OpenClaw: PowerShell encoded-command aliases could miss exec allowlist checks | CWE-184 | 2026.5.12 | 2026-06-13 |
 | [GHSA-2w22-3f6x-3hf4](https://github.com/advisories/GHSA-2w22-3f6x-3hf4) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: Workspace-derived service PATH could influence trash command selection | CWE-426 | — | 2026-06-16 |
 | [GHSA-vr6h-vxqj-3pjx](https://github.com/advisories/GHSA-vr6h-vxqj-3pjx) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: Host environment sanitizer missed two Node.js control variables | CWE-184 | — | 2026-06-16 |
 | [GHSA-v383-2wgg-v483](https://github.com/advisories/GHSA-v383-2wgg-v483) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: Shell inline-command parsing could miss an allowlist check | CWE-862 | — | 2026-06-16 |
@@ -89,9 +95,6 @@
 | [GHSA-w7m7-3xcf-mp48](https://github.com/advisories/GHSA-w7m7-3xcf-mp48) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: Zalo allowFrom could bind to mutable display names | CWE-290 | — | 2026-06-16 |
 | [GHSA-27pq-2ph8-8x25](https://github.com/advisories/GHSA-27pq-2ph8-8x25) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: Shell positional parameters could weaken strict inline-eval checks | CWE-184 | — | 2026-06-16 |
 | [GHSA-qp5j-jr73-m2pw](https://github.com/advisories/GHSA-qp5j-jr73-m2pw) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: Workspace .env npm_execpath could influence bundled runtime dependency install | CWE-426 | — | 2026-06-16 |
-| [GHSA-p44v-rx83-vjp4](https://github.com/advisories/GHSA-p44v-rx83-vjp4) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: Discord allowFrom could bind to mutable display names | CWE-290 | — | 2026-06-16 |
-| [GHSA-9fr2-p65v-gqxq](https://github.com/advisories/GHSA-9fr2-p65v-gqxq) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: Workspace .env CLOUDSDK_PYTHON could influence Gmail setup gcloud execution | CWE-426 | — | 2026-06-16 |
-| [GHSA-wrmq-9fc4-gwwj](https://github.com/advisories/GHSA-wrmq-9fc4-gwwj) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: Pairing-scoped device session could restore revoked node token authority | CWE-613 | — | 2026-06-16 |
 | [GHSA-p73f-w79w-jqr5](https://github.com/advisories/GHSA-p73f-w79w-jqr5) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | OpenClaw: Native command authorization could skip owner-command enforcement | CWE-863 | 2026.5.6 | 2026-07-02 |
 | [GHSA-77q5-rr5v-x43q](https://github.com/advisories/GHSA-77q5-rr5v-x43q) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | OpenClaw: Trusted retry endpoint checks could match hostname prefixes | CWE-20, CWE-345, CWE-1023 | 2026.5.7 | 2026-07-02 |
 | [GHSA-w5ww-7chg-mxcq](https://github.com/advisories/GHSA-w5ww-7chg-mxcq) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | OpenClaw: Telegram interactive callbacks could skip commands.allowFrom | CWE-863 | 2026.5.6 | 2026-07-02 |
@@ -101,18 +104,17 @@
 | [GHSA-hw9r-h9mr-4jff](https://github.com/advisories/GHSA-hw9r-h9mr-4jff) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | OpenClaw: Scoped chat.send route inheritance could bypass admin command scope gates | CWE-862, CWE-863 | 2026.5.18 | 2026-07-02 |
 | [GHSA-2j8v-hwgc-x698](https://github.com/advisories/GHSA-2j8v-hwgc-x698) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | OpenClaw: Shell wrapper argv could change between approval and execution | CWE-284 | 2026.5.18 | 2026-07-02 |
 | [GHSA-xww8-gqvh-92x9](https://github.com/advisories/GHSA-xww8-gqvh-92x9) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | OpenClaw: Exec approval display truncation could hide the command being approved | CWE-284, CWE-863 | 2026.5.18 | 2026-07-02 |
-| [GHSA-c85p-9pvr-f7f5](https://github.com/advisories/GHSA-c85p-9pvr-f7f5) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Duplicate Advisory: OpenClaw: Node pairing reconnection could confuse approval scope state | CWE-367 | 2026.5.27 | 2026-06-13 |
-| [GHSA-chqm-wxm2-w73w](https://github.com/advisories/GHSA-chqm-wxm2-w73w) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Duplicate Advisory: OpenClaw: Mattermost handlers could fall open when channel type was missing | CWE-636 | 2026.5.6 | 2026-06-13 |
+| [GHSA-rwrg-63c8-2784](https://github.com/advisories/GHSA-rwrg-63c8-2784) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: OpenClaw workspace .env loading permits provider credential injection | CWE-184, CWE-522 | — | 2026-07-08 |
+| [GHSA-6c5g-hrqv-57wr](https://github.com/advisories/GHSA-6c5g-hrqv-57wr) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: OpenClaw OpenShell file-system bridge contains TOCTOU races in local mirror operations | CWE-367 | — | 2026-09-26 |
+| [GHSA-mq3g-mch3-5cqc](https://github.com/advisories/GHSA-mq3g-mch3-5cqc) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: OpenClaw cron tool shell-execution guard can be bypassed with mixed-case payload kinds | CWE-178 | — | 2026-09-26 |
+| [GHSA-6462-h5cx-j55p](https://github.com/advisories/GHSA-6462-h5cx-j55p) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory:OpenClaw Gateway message.action requesters could spoof privileged sender identities on some channels | CWE-639 | — | 2026-09-26 |
+| [GHSA-g53g-fv6q-g8f9](https://github.com/advisories/GHSA-g53g-fv6q-g8f9) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: OpenClaw Gmail setup inherits workspace-controlled gcloud Python arguments | CWE-88 | — | 2026-09-26 |
+| [GHSA-97x7-r22f-j42v](https://github.com/advisories/GHSA-97x7-r22f-j42v) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Duplicate Advisory: OpenClaw trusted-host SSRF protection accepts unspecified DNS results | CWE-918 | — | 2026-09-26 |
 | [GHSA-8wmm-344f-mpjg](https://github.com/advisories/GHSA-8wmm-344f-mpjg) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Duplicate Advisory: Tool group policy callers could accept unvalidated group IDs | CWE-639 | — | 2026-06-16 |
 | [GHSA-g796-jqmx-wf9q](https://github.com/advisories/GHSA-g796-jqmx-wf9q) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Duplicate Advisory: macOS Swift exec allowlist missed combined POSIX inline flags | CWE-184 | — | 2026-06-16 |
 | [GHSA-vqx6-6j84-2794](https://github.com/advisories/GHSA-vqx6-6j84-2794) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Duplicate Advisory: Hostname checks could treat trailing-dot hosts inconsistently | CWE-918 | — | 2026-06-16 |
 | [GHSA-r2fx-hp6p-pgrm](https://github.com/advisories/GHSA-r2fx-hp6p-pgrm) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Duplicate Advisory: Internal/webchat command auth could inherit ownerAllowFrom wildcard state | CWE-863 | — | 2026-06-16 |
 | [GHSA-vqj9-vhg4-27mg](https://github.com/advisories/GHSA-vqj9-vhg4-27mg) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Duplicate Advisory: Config recovery could restore openclaw.json with broad file permissions | CWE-732 | — | 2026-06-16 |
-| [GHSA-c8w7-9w9h-x69q](https://github.com/advisories/GHSA-c8w7-9w9h-x69q) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Duplicate Advisory: Slack reaction events could ignore reaction notification settings | CWE-862 | — | 2026-06-16 |
-| [GHSA-gw2c-6hcg-5g52](https://github.com/advisories/GHSA-gw2c-6hcg-5g52) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Duplicate Advisory: Focus command could miss controlScope enforcement | CWE-862 | — | 2026-06-16 |
-| [GHSA-58wc-8wrv-xp9j](https://github.com/advisories/GHSA-58wc-8wrv-xp9j) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Duplicate Advisory: Active Memory write scope could mutate global config | CWE-266 | — | 2026-06-16 |
-| [GHSA-x7cf-6gp3-q5f8](https://github.com/advisories/GHSA-x7cf-6gp3-q5f8) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Duplicate Advisory: MCP Streamable HTTP redirects could forward configured custom headers to another origin | CWE-522 | — | 2026-06-16 |
-| [GHSA-6jm4-83g2-35gv](https://github.com/advisories/GHSA-6jm4-83g2-35gv) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Duplicate Advisory: memory-wiki shared search could miss session visibility checks | CWE-862 | — | 2026-06-16 |
 | [GHSA-9c3v-684m-579c](https://github.com/advisories/GHSA-9c3v-684m-579c) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | OpenClaw MCP SSE redirects could forward Authorization headers | CWE-200, CWE-522, CWE-601 | 2026.6.5 | 2026-07-01 |
 | [GHSA-4m3v-q747-pc6h](https://github.com/advisories/GHSA-4m3v-q747-pc6h) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | OpenClaw: Mattermost slash token revocation could lag until monitor refresh | CWE-613 | 2026.4.24 | 2026-07-02 |
 | [GHSA-6c4r-g249-wv3c](https://github.com/advisories/GHSA-6c4r-g249-wv3c) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | OpenClaw: Sandboxed session spawn could expose the real workspace path to child prompts | CWE-668 | 2026.4.26 | 2026-07-02 |
@@ -123,18 +125,16 @@
 | [GHSA-p2fh-f5fc-44hr](https://github.com/advisories/GHSA-p2fh-f5fc-44hr) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | OpenClaw: memory-wiki ingest could read local files with operator.write scope | CWE-732 | 2026.5.12 | 2026-07-02 |
 | [GHSA-qh2f-99mv-mrcf](https://github.com/advisories/GHSA-qh2f-99mv-mrcf) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | OpenClaw: Bundle MCP loopback could miss its exec denylist on session spawn | CWE-78, CWE-284 | 2026.5.12 | 2026-07-02 |
 | [GHSA-jw7v-5mp7-ghgm](https://github.com/advisories/GHSA-jw7v-5mp7-ghgm) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Duplicate Advisory: Browser CDP discovery could accept blocked WebSocket URLs | CWE-918 | 2026.6.6 | 2026-07-14 |
+| [GHSA-hh5c-9248-jvc5](https://github.com/advisories/GHSA-hh5c-9248-jvc5) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Duplicate Advisory: OpenClaw group activation changes insufficiently restrict privileged policy updates | CWE-862 | — | 2026-09-26 |
 | [GHSA-chm2-m3w2-wcxm](https://github.com/advisories/GHSA-chm2-m3w2-wcxm) | ![Low](https://img.shields.io/badge/LOW-fdcb6e?style=flat-square) | OpenClaw Google Chat spoofing access with allowlist authorized mutable email principal despite sender-ID mismatch | CWE-290, CWE-863 | 2026.2.14 | 2026-02-17 |
 | [GHSA-h9h6-pwqv-j9hv](https://github.com/advisories/GHSA-h9h6-pwqv-j9hv) | ![Low](https://img.shields.io/badge/LOW-fdcb6e?style=flat-square) | Duplicate Advisory: Bootstrap token replay could widen pending pairing scopes | CWE-266 | — | 2026-06-16 |
 | [GHSA-8hj2-w4c9-fjfq](https://github.com/advisories/GHSA-8hj2-w4c9-fjfq) | ![Low](https://img.shields.io/badge/LOW-fdcb6e?style=flat-square) | Duplicate Advisory: BlueBubbles sender policy could match mutable conversation identifiers | CWE-807 | — | 2026-06-16 |
 | [GHSA-hc4w-hm59-9w88](https://github.com/advisories/GHSA-hc4w-hm59-9w88) | ![Low](https://img.shields.io/badge/LOW-fdcb6e?style=flat-square) | Duplicate Advisory: Empty-scope device re-pairing could confuse caller scope containment | CWE-636 | — | 2026-06-16 |
-| [GHSA-r7vv-6763-m739](https://github.com/advisories/GHSA-r7vv-6763-m739) | ![Low](https://img.shields.io/badge/LOW-fdcb6e?style=flat-square) | Duplicate Advisory: Skill-command dispatch could skip before-tool-call hooks | CWE-693 | — | 2026-06-16 |
-| [GHSA-wrr6-p5r6-474m](https://github.com/advisories/GHSA-wrr6-p5r6-474m) | ![Low](https://img.shields.io/badge/LOW-fdcb6e?style=flat-square) | Duplicate Advisory: Exec allowlist could miss side effects from transparent command wrappers | CWE-184 | — | 2026-06-16 |
-| [GHSA-6xcg-6q43-rj2v](https://github.com/advisories/GHSA-6xcg-6q43-rj2v) | ![Low](https://img.shields.io/badge/LOW-fdcb6e?style=flat-square) | Duplicate Advisory: Exported session HTML could keep unsafe markdown links | CWE-83 | — | 2026-06-16 |
 | [GHSA-3wqp-prf6-2m72](https://github.com/advisories/GHSA-3wqp-prf6-2m72) | ![Low](https://img.shields.io/badge/LOW-fdcb6e?style=flat-square) | OpenClaw: Feishu dynamic-agent bindings could miss configWrites enforcement | CWE-862 | 2026.5.6 | 2026-07-02 |
 
 ---
 
-## Repo-Only Advisories (98)
+## Repo-Only Advisories (92)
 
 These advisories are visible on the [repo security page](https://github.com/openclaw/openclaw/security/advisories) but are not indexed in the GitHub Advisory Database (no npm package mapping). They cannot be fetched via the Advisory Database API.
 
@@ -146,16 +146,13 @@ These advisories are visible on the [repo security page](https://github.com/open
 | [GHSA-3mq7-q27j-mq7q](https://github.com/openclaw/openclaw/security/advisories/GHSA-3mq7-q27j-mq7q) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Exec approvals could outlive their reviewed working directory | 2026-09-11 |
 | [GHSA-3pmr-x9g8-m55r](https://github.com/openclaw/openclaw/security/advisories/GHSA-3pmr-x9g8-m55r) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Discord guild actions could skip cross-provider requester authorization | 2026-06-30 |
 | [GHSA-4r25-35qc-fr6j](https://github.com/openclaw/openclaw/security/advisories/GHSA-4r25-35qc-fr6j) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Gateway upgrade-like requests could retain unauthenticated sockets | 2026-09-11 |
-| [GHSA-4wvr-f35r-f8w4](https://github.com/openclaw/openclaw/security/advisories/GHSA-4wvr-f35r-f8w4) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | message.action could trust spoofed requester provenance | 2026-09-11 |
 | [GHSA-52xj-c9p8-78cv](https://github.com/openclaw/openclaw/security/advisories/GHSA-52xj-c9p8-78cv) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | MCP loopback could expose owner-only tools to non-owner runs | 2026-06-30 |
 | [GHSA-575v-8hfq-m3mc](https://github.com/openclaw/openclaw/security/advisories/GHSA-575v-8hfq-m3mc) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Sandbox bind mounts could bypass parent-directory denylist checks | 2026-06-30 |
 | [GHSA-58qx-6m8p-wh2j](https://github.com/openclaw/openclaw/security/advisories/GHSA-58qx-6m8p-wh2j) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Slack group DMs could skip sender allowlists | 2026-09-11 |
-| [GHSA-5mrc-77hj-xjxv](https://github.com/openclaw/openclaw/security/advisories/GHSA-5mrc-77hj-xjxv) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Workspace Cloud SDK arguments could execute code during Gmail setup | 2026-09-11 |
 | [GHSA-62qm-6fjj-6g23](https://github.com/openclaw/openclaw/security/advisories/GHSA-62qm-6fjj-6g23) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Dreaming could widen restricted sender authority | 2026-09-11 |
 | [GHSA-74gc-hg2m-79p9](https://github.com/openclaw/openclaw/security/advisories/GHSA-74gc-hg2m-79p9) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Reusable exec approvals could authorize changed arguments | 2026-09-11 |
 | [GHSA-7cp7-87pj-p32v](https://github.com/openclaw/openclaw/security/advisories/GHSA-7cp7-87pj-p32v) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Skill tool dispatch could skip owner-only policy | 2026-09-11 |
 | [GHSA-7vrr-rp4x-4g76](https://github.com/openclaw/openclaw/security/advisories/GHSA-7vrr-rp4x-4g76) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Plugin install commands could allow non-owner persistence | 2026-06-30 |
-| [GHSA-8xxh-v4vc-qvm4](https://github.com/openclaw/openclaw/security/advisories/GHSA-8xxh-v4vc-qvm4) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Cron tool could accept mixed-case command payloads | 2026-09-11 |
 | [GHSA-9969-8g9h-rxwm](https://github.com/openclaw/openclaw/security/advisories/GHSA-9969-8g9h-rxwm) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Host exec environment filtering could allow Git ext transport | 2026-06-30 |
 | [GHSA-9f86-pvv5-rxfw](https://github.com/openclaw/openclaw/security/advisories/GHSA-9f86-pvv5-rxfw) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Escaped newlines could confuse exec allowlist parsing | 2026-09-11 |
 | [GHSA-9m4p-cqp4-jppq](https://github.com/openclaw/openclaw/security/advisories/GHSA-9m4p-cqp4-jppq) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | WhatsApp login tool could reach non-owner turns | 2026-09-11 |
@@ -163,7 +160,6 @@ These advisories are visible on the [repo security page](https://github.com/open
 | [GHSA-9x88-f7rh-4c83](https://github.com/openclaw/openclaw/security/advisories/GHSA-9x88-f7rh-4c83) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Browser node targets could bypass sandbox host control | 2026-09-11 |
 | [GHSA-cf2p-f286-mphf](https://github.com/openclaw/openclaw/security/advisories/GHSA-cf2p-f286-mphf) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Identity-bearing HTTP callers could reach admin-scoped tools | 2026-06-30 |
 | [GHSA-cf95-m4jv-59rc](https://github.com/openclaw/openclaw/security/advisories/GHSA-cf95-m4jv-59rc) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Synology file delivery could lose DNS pinning | 2026-09-11 |
-| [GHSA-crg9-c62w-j2p5](https://github.com/openclaw/openclaw/security/advisories/GHSA-crg9-c62w-j2p5) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | OpenShell filesystem mutations could race path validation | 2026-09-11 |
 | [GHSA-f6p7-6326-vf7v](https://github.com/openclaw/openclaw/security/advisories/GHSA-f6p7-6326-vf7v) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Discord moderation actions could miss trusted requester checks | 2026-06-30 |
 | [GHSA-fh38-965w-f6c3](https://github.com/openclaw/openclaw/security/advisories/GHSA-fh38-965w-f6c3) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | WhatsApp group IDs could satisfy elevated sender allowlists | 2026-06-30 |
 | [GHSA-ghpx-6xwq-2w4w](https://github.com/openclaw/openclaw/security/advisories/GHSA-ghpx-6xwq-2w4w) | ![High](https://img.shields.io/badge/HIGH-d63031?style=flat-square) | Exec wrapper allowlists could trust arbitrary inner commands | 2026-09-11 |
@@ -203,7 +199,6 @@ These advisories are visible on the [repo security page](https://github.com/open
 | [GHSA-5rx7-34fw-64qg](https://github.com/openclaw/openclaw/security/advisories/GHSA-5rx7-34fw-64qg) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Unicode fallback could escape workspaceOnly roots | 2026-09-11 |
 | [GHSA-5x6q-wg56-rxg8](https://github.com/openclaw/openclaw/security/advisories/GHSA-5x6q-wg56-rxg8) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Discord realtime transcripts could inherit another speaker's owner status | 2026-09-11 |
 | [GHSA-66hm-hxq3-5pfh](https://github.com/openclaw/openclaw/security/advisories/GHSA-66hm-hxq3-5pfh) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Embedding fallback could forward a provider key across vendors | 2026-09-11 |
-| [GHSA-72p2-79fg-pvph](https://github.com/openclaw/openclaw/security/advisories/GHSA-72p2-79fg-pvph) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Trusted-host DNS checks could admit unspecified addresses | 2026-09-11 |
 | [GHSA-7jfq-rmfm-29wp](https://github.com/openclaw/openclaw/security/advisories/GHSA-7jfq-rmfm-29wp) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | File-transfer approvals could widen durable authority | 2026-09-11 |
 | [GHSA-8938-r7c6-54vq](https://github.com/openclaw/openclaw/security/advisories/GHSA-8938-r7c6-54vq) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Microsoft Teams access-group failures could admit unlisted senders | 2026-09-11 |
 | [GHSA-89cw-7452-cfrf](https://github.com/openclaw/openclaw/security/advisories/GHSA-89cw-7452-cfrf) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Trajectory export could omit owner authorization | 2026-09-11 |
@@ -220,7 +215,6 @@ These advisories are visible on the [repo security page](https://github.com/open
 | [GHSA-m78m-7h3q-q938](https://github.com/openclaw/openclaw/security/advisories/GHSA-m78m-7h3q-q938) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Browser relay authentication could exhaust shared pending capacity | 2026-09-11 |
 | [GHSA-mm7m-wcgh-8mfq](https://github.com/openclaw/openclaw/security/advisories/GHSA-mm7m-wcgh-8mfq) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | WhatsApp session resets could bypass command authorization | 2026-09-11 |
 | [GHSA-pfrw-r5vr-89hw](https://github.com/openclaw/openclaw/security/advisories/GHSA-pfrw-r5vr-89hw) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Workspace endpoint override could expose Azure Speech credentials | 2026-09-11 |
-| [GHSA-q9j5-4xr6-xqqw](https://github.com/openclaw/openclaw/security/advisories/GHSA-q9j5-4xr6-xqqw) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Group activation changes could omit owner authorization | 2026-09-11 |
 | [GHSA-rgjw-6v73-php6](https://github.com/openclaw/openclaw/security/advisories/GHSA-rgjw-6v73-php6) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Windows allowlist execution could use workspace shadows | 2026-09-11 |
 | [GHSA-rm45-4jx5-2927](https://github.com/openclaw/openclaw/security/advisories/GHSA-rm45-4jx5-2927) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | QQBot voice filenames could escape the staging directory | 2026-09-11 |
 | [GHSA-rx8p-qcpv-c7vr](https://github.com/openclaw/openclaw/security/advisories/GHSA-rx8p-qcpv-c7vr) | ![Medium](https://img.shields.io/badge/MEDIUM-e17055?style=flat-square) | Prometheus diagnostics could omit operator.read enforcement | 2026-09-11 |
@@ -799,6 +793,12 @@ Every CVE in [CVEProject/cvelistV5](https://github.com/CVEProject/cvelistV5) who
 
 | CVE ID | State | In cvelistV5 | GHSA Published | CNA |
 |--------|-------|:------------:|----------------|-----|
+| CVE-2026-100570 | ✅ **PUBLISHED** | ❌ | 2026-12-22 | — |
+| CVE-2026-100574 | ✅ **PUBLISHED** | ❌ | 2026-12-22 | — |
+| CVE-2026-100579 | ✅ **PUBLISHED** | ❌ | 2026-12-22 | — |
+| CVE-2026-100580 | ✅ **PUBLISHED** | ❌ | 2026-12-22 | — |
+| CVE-2026-100593 | ✅ **PUBLISHED** | ❌ | 2026-12-22 | — |
+| CVE-2026-100597 | ✅ **PUBLISHED** | ❌ | 2026-12-22 | — |
 | CVE-2026-24763 | ✅ **PUBLISHED** | ✅ | 2026-02-02 | GitHub_M |
 | CVE-2026-25157 | ✅ **PUBLISHED** | ✅ | 2026-02-02 | GitHub_M |
 | CVE-2026-25253 | ✅ **PUBLISHED** | ✅ | 2026-02-02 | mitre |
@@ -858,6 +858,7 @@ Every CVE in [CVEProject/cvelistV5](https://github.com/CVEProject/cvelistV5) who
 | CVE-2026-53864 | ✅ **PUBLISHED** | ✅ | 2026-06-18 | VulnCheck |
 | CVE-2026-53865 | ✅ **PUBLISHED** | ✅ | 2026-06-18 | VulnCheck |
 | CVE-2026-53866 | ✅ **PUBLISHED** | ✅ | 2026-06-18 | VulnCheck |
+| CVE-2026-59261 | ✅ **PUBLISHED** | ✅ | 2026-12-22 | VulnCheck |
 | CVE-2026-62197 | ✅ **PUBLISHED** | ✅ | 2026-10-21 | VulnCheck |
 
 ---

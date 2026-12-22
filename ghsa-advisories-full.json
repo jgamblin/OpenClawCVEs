@@ -1,5 +1,705 @@
 [
   {
+    "ghsa_id": "GHSA-4pqj-3c56-5fqq",
+    "cve_id": "CVE-2026-59261",
+    "url": "https://api.github.com/advisories/GHSA-4pqj-3c56-5fqq",
+    "html_url": "https://github.com/advisories/GHSA-4pqj-3c56-5fqq",
+    "summary": "OpenClaw : Workspace dotenv files could override provider credentials",
+    "description": "### Summary\n\nWorkspace dotenv files could override provider credentials. In affected versions, a lower-trust caller or configured input path could expose data or credentials that should have remained within the trusted boundary.\n\nThis advisory is scoped to the named feature and configuration. It does not change OpenClaw's trusted-operator model: authenticated Gateway operators, installed plugins, and intentional local execution surfaces remain trusted unless a separate policy, approval, allowlist, sandbox, or auth boundary is crossed.\n\n### Impact\n\nWhen the affected feature is enabled and reachable, this could expose data or credentials that should have remained within the trusted boundary. Practical impact depends on the operator's configuration and whether lower-trust input can reach that path.\n\n### Patched Versions\n\nThe first stable patched version is `2026.5.28`.\n\n### Mitigations\n\nUpgrade to OpenClaw `2026.5.28` or later. Before upgrading, restrict the affected feature to trusted operators or disable it when it is not needed. As general hardening, keep channel and tool allowlists narrow, avoid sharing one Gateway between mutually untrusted users, and disable the affected feature when it is not needed.",
+    "type": "reviewed",
+    "severity": "high",
+    "repository_advisory_url": "https://api.github.com/repos/openclaw/openclaw/security-advisories/GHSA-4pqj-3c56-5fqq",
+    "source_code_location": "https://github.com/openclaw/openclaw",
+    "identifiers": [
+      {
+        "value": "GHSA-4pqj-3c56-5fqq",
+        "type": "GHSA"
+      },
+      {
+        "value": "CVE-2026-59261",
+        "type": "CVE"
+      }
+    ],
+    "references": [
+      "https://github.com/openclaw/openclaw/security/advisories/GHSA-4pqj-3c56-5fqq",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-59261",
+      "https://github.com/openclaw/openclaw/pull/83655",
+      "https://github.com/openclaw/openclaw/commit/85277c2db1fa98af84b234df91bbab1f87a37d96",
+      "https://github.com/openclaw/openclaw/releases/tag/v2026.5.28",
+      "https://www.vulncheck.com/advisories/openclaw-credential-override-via-workspace-dotenv-files",
+      "https://github.com/advisories/GHSA-4pqj-3c56-5fqq"
+    ],
+    "published_at": "2026-12-22T22:46:54Z",
+    "updated_at": "2026-12-22T22:46:57Z",
+    "github_reviewed_at": "2026-12-22T22:46:54Z",
+    "nvd_published_at": null,
+    "withdrawn_at": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "openclaw"
+        },
+        "vulnerable_version_range": "< 2026.5.28",
+        "first_patched_version": "2026.5.28",
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+        "score": 7.1
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-184",
+        "name": "Incomplete List of Disallowed Inputs"
+      },
+      {
+        "cwe_id": "CWE-200",
+        "name": "Exposure of Sensitive Information to an Unauthorized Actor"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "Har1sh-k",
+          "id": 175143685,
+          "node_id": "U_kgDOCnB7BQ",
+          "avatar_url": "https://avatars.githubusercontent.com/u/175143685?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/Har1sh-k",
+          "html_url": "https://github.com/Har1sh-k",
+          "followers_url": "https://api.github.com/users/Har1sh-k/followers",
+          "following_url": "https://api.github.com/users/Har1sh-k/following{/other_user}",
+          "gists_url": "https://api.github.com/users/Har1sh-k/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/Har1sh-k/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/Har1sh-k/subscriptions",
+          "organizations_url": "https://api.github.com/users/Har1sh-k/orgs",
+          "repos_url": "https://api.github.com/users/Har1sh-k/repos",
+          "events_url": "https://api.github.com/users/Har1sh-k/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/Har1sh-k/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter"
+      }
+    ],
+    "comments": 2,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+      "score": 7.1
+    },
+    "epss": {
+      "percentage": 0.00192,
+      "percentile": 0.09333
+    }
+  },
+  {
+    "ghsa_id": "GHSA-crg9-c62w-j2p5",
+    "cve_id": "CVE-2026-100597",
+    "url": "https://api.github.com/advisories/GHSA-crg9-c62w-j2p5",
+    "html_url": "https://github.com/advisories/GHSA-crg9-c62w-j2p5",
+    "summary": "OpenClaw : OpenShell filesystem mutations could race path validation",
+    "description": "### Summary\n\nOpenShell filesystem mutations could race path validation. In affected versions, `remove`, `mkdir`, or `rename` could act on a different filesystem target after OpenClaw completed its sandbox path-safety check.\n\nThis advisory is scoped to OpenShell local mirror mutations during a concurrent path change. It does not rely on an operator intentionally granting host filesystem access outside the sandbox.\n\n### Impact\n\nAn attacker able to win the filesystem race could cause a sandboxed operation to mutate a host path outside the intended mirror root. Practical impact could include unauthorized deletion, directory creation, or rename operations with the OpenClaw process user's permissions.\n\n### Patched Versions\n\nThe first stable patched version is `2026.7.1`.\n\n### Mitigations\n\nupgrade to `openclaw@2026.7.1` or later. Before upgrading, disable OpenShell filesystem mutation operations for lower-trust workloads and avoid concurrent changes to mirror paths.",
+    "type": "reviewed",
+    "severity": "high",
+    "repository_advisory_url": "https://api.github.com/repos/openclaw/openclaw/security-advisories/GHSA-crg9-c62w-j2p5",
+    "source_code_location": "https://github.com/openclaw/openclaw",
+    "identifiers": [
+      {
+        "value": "GHSA-crg9-c62w-j2p5",
+        "type": "GHSA"
+      },
+      {
+        "value": "CVE-2026-100597",
+        "type": "CVE"
+      }
+    ],
+    "references": [
+      "https://github.com/openclaw/openclaw/security/advisories/GHSA-crg9-c62w-j2p5",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-100597",
+      "https://github.com/openclaw/openclaw/commit/c6f5725906dcaaaeeb0b5942addc844ffc579caf",
+      "https://github.com/openclaw/openclaw/releases/tag/v2026.7.1",
+      "https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-path-traversal-via-filesystem-race",
+      "https://github.com/advisories/GHSA-crg9-c62w-j2p5"
+    ],
+    "published_at": "2026-12-22T22:46:23Z",
+    "updated_at": "2026-12-22T22:46:26Z",
+    "github_reviewed_at": "2026-12-22T22:46:23Z",
+    "nvd_published_at": null,
+    "withdrawn_at": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "openclaw"
+        },
+        "vulnerable_version_range": "< 2026.7.1",
+        "first_patched_version": "2026.7.1",
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "score": 7.8
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-367",
+        "name": "Time-of-check Time-of-use (TOCTOU) Race Condition"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "gal1ium",
+          "id": 68998587,
+          "node_id": "MDQ6VXNlcjY4OTk4NTg3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/68998587?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/gal1ium",
+          "html_url": "https://github.com/gal1ium",
+          "followers_url": "https://api.github.com/users/gal1ium/followers",
+          "following_url": "https://api.github.com/users/gal1ium/following{/other_user}",
+          "gists_url": "https://api.github.com/users/gal1ium/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/gal1ium/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/gal1ium/subscriptions",
+          "organizations_url": "https://api.github.com/users/gal1ium/orgs",
+          "repos_url": "https://api.github.com/users/gal1ium/repos",
+          "events_url": "https://api.github.com/users/gal1ium/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/gal1ium/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter"
+      },
+      {
+        "user": {
+          "login": "chluo1997",
+          "id": 70422882,
+          "node_id": "MDQ6VXNlcjcwNDIyODgy",
+          "avatar_url": "https://avatars.githubusercontent.com/u/70422882?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/chluo1997",
+          "html_url": "https://github.com/chluo1997",
+          "followers_url": "https://api.github.com/users/chluo1997/followers",
+          "following_url": "https://api.github.com/users/chluo1997/following{/other_user}",
+          "gists_url": "https://api.github.com/users/chluo1997/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/chluo1997/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/chluo1997/subscriptions",
+          "organizations_url": "https://api.github.com/users/chluo1997/orgs",
+          "repos_url": "https://api.github.com/users/chluo1997/repos",
+          "events_url": "https://api.github.com/users/chluo1997/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/chluo1997/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter"
+      }
+    ],
+    "comments": 2,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "score": 7.8
+    },
+    "epss": {
+      "percentage": 0.00082,
+      "percentile": 0.00226
+    }
+  },
+  {
+    "ghsa_id": "GHSA-q9j5-4xr6-xqqw",
+    "cve_id": "CVE-2026-100593",
+    "url": "https://api.github.com/advisories/GHSA-q9j5-4xr6-xqqw",
+    "html_url": "https://github.com/advisories/GHSA-q9j5-4xr6-xqqw",
+    "summary": "OpenClaw: Group activation changes could omit owner authorization",
+    "description": "### Summary\n\nGroup activation changes could omit owner authorization. In affected versions, an authorized non-owner channel sender could change whether a group required mention-based activation.\n\nThis advisory is scoped to persistent `/activation` policy changes. It does not make session presence or conversation ownership a security boundary; the failed control is the documented owner requirement for changing channel trigger policy.\n\n### Impact\n\nA non-owner sender could make the agent respond more broadly in a group or suppress expected activation behavior. This could expose responses to additional group traffic or reduce availability until an owner restored the intended setting.\n\n### Patched Versions\n\nThe first stable patched version is `2026.7.1`.\n\n### Mitigations\n\nupgrade to `openclaw@2026.7.1` or later. Before upgrading, disable activation-setting commands in shared channels and verify group activation configuration after untrusted command activity.",
+    "type": "reviewed",
+    "severity": "medium",
+    "repository_advisory_url": "https://api.github.com/repos/openclaw/openclaw/security-advisories/GHSA-q9j5-4xr6-xqqw",
+    "source_code_location": "https://github.com/openclaw/openclaw",
+    "identifiers": [
+      {
+        "value": "GHSA-q9j5-4xr6-xqqw",
+        "type": "GHSA"
+      },
+      {
+        "value": "CVE-2026-100593",
+        "type": "CVE"
+      }
+    ],
+    "references": [
+      "https://github.com/openclaw/openclaw/security/advisories/GHSA-q9j5-4xr6-xqqw",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-100593",
+      "https://github.com/openclaw/openclaw/pull/97838",
+      "https://github.com/openclaw/openclaw/commit/3d4b7cade9cda614a29b920d6953ecd96219c476",
+      "https://github.com/openclaw/openclaw/releases/tag/v2026.7.1",
+      "https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-authentication-bypass-via-activation",
+      "https://github.com/advisories/GHSA-q9j5-4xr6-xqqw"
+    ],
+    "published_at": "2026-12-22T22:45:48Z",
+    "updated_at": "2026-12-22T22:45:51Z",
+    "github_reviewed_at": "2026-12-22T22:45:48Z",
+    "nvd_published_at": null,
+    "withdrawn_at": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "openclaw"
+        },
+        "vulnerable_version_range": "< 2026.7.1",
+        "first_patched_version": "2026.7.1",
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+        "score": 5.4
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-862",
+        "name": "Missing Authorization"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "yetval",
+          "id": 102706514,
+          "node_id": "U_kgDOBh8tUg",
+          "avatar_url": "https://avatars.githubusercontent.com/u/102706514?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/yetval",
+          "html_url": "https://github.com/yetval",
+          "followers_url": "https://api.github.com/users/yetval/followers",
+          "following_url": "https://api.github.com/users/yetval/following{/other_user}",
+          "gists_url": "https://api.github.com/users/yetval/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/yetval/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/yetval/subscriptions",
+          "organizations_url": "https://api.github.com/users/yetval/orgs",
+          "repos_url": "https://api.github.com/users/yetval/repos",
+          "events_url": "https://api.github.com/users/yetval/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/yetval/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter"
+      }
+    ],
+    "comments": 1,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "score": 5.4
+    },
+    "epss": {
+      "percentage": 0.00143,
+      "percentile": 0.03837
+    }
+  },
+  {
+    "ghsa_id": "GHSA-8xxh-v4vc-qvm4",
+    "cve_id": "CVE-2026-100580",
+    "url": "https://api.github.com/advisories/GHSA-8xxh-v4vc-qvm4",
+    "html_url": "https://github.com/advisories/GHSA-8xxh-v4vc-qvm4",
+    "summary": "OpenClaw : Cron tool could accept mixed-case command payloads",
+    "description": "### Summary\n\nCron tool could accept mixed-case command payloads. In affected versions, a mixed-case payload kind could pass the agent-facing shell-execution guard and later normalize into a command job.\n\nThis advisory is scoped to cron jobs created or edited through the model-facing `cron` tool. Direct CLI and authorized Gateway scheduling surfaces remain trusted operator controls.\n\n### Impact\n\nAn actor able to steer a tool-enabled agent could create a persistent cron job that executed attacker-selected commands with the OpenClaw process user's privileges. Practical impact includes access to host files, credentials, and scheduled service availability.\n\n### Patched Versions\n\nThe first stable patched version is `2026.7.1`.\n\n### Mitigations\n\nupgrade to `openclaw@2026.7.1` or later. Before upgrading, remove the `cron` tool from agents exposed to lower-trust content and inspect scheduled jobs for command payloads.",
+    "type": "reviewed",
+    "severity": "high",
+    "repository_advisory_url": "https://api.github.com/repos/openclaw/openclaw/security-advisories/GHSA-8xxh-v4vc-qvm4",
+    "source_code_location": "https://github.com/openclaw/openclaw",
+    "identifiers": [
+      {
+        "value": "GHSA-8xxh-v4vc-qvm4",
+        "type": "GHSA"
+      },
+      {
+        "value": "CVE-2026-100580",
+        "type": "CVE"
+      }
+    ],
+    "references": [
+      "https://github.com/openclaw/openclaw/security/advisories/GHSA-8xxh-v4vc-qvm4",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-100580",
+      "https://github.com/openclaw/openclaw/pull/101350",
+      "https://github.com/openclaw/openclaw/commit/9133d552ac19ebea40403f58a04415ea75053c25",
+      "https://github.com/openclaw/openclaw/releases/tag/v2026.7.1",
+      "https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-remote-code-execution-via-cron-tool",
+      "https://github.com/advisories/GHSA-8xxh-v4vc-qvm4"
+    ],
+    "published_at": "2026-12-22T22:45:16Z",
+    "updated_at": "2026-12-22T22:45:19Z",
+    "github_reviewed_at": "2026-12-22T22:45:16Z",
+    "nvd_published_at": null,
+    "withdrawn_at": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "openclaw"
+        },
+        "vulnerable_version_range": "< 2026.7.1",
+        "first_patched_version": "2026.7.1",
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "score": 8.8
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-178",
+        "name": "Improper Handling of Case Sensitivity"
+      },
+      {
+        "cwe_id": "CWE-863",
+        "name": "Incorrect Authorization"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "shayd-versa",
+          "id": 276232022,
+          "node_id": "U_kgDOEHb3Vg",
+          "avatar_url": "https://avatars.githubusercontent.com/u/276232022?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/shayd-versa",
+          "html_url": "https://github.com/shayd-versa",
+          "followers_url": "https://api.github.com/users/shayd-versa/followers",
+          "following_url": "https://api.github.com/users/shayd-versa/following{/other_user}",
+          "gists_url": "https://api.github.com/users/shayd-versa/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/shayd-versa/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/shayd-versa/subscriptions",
+          "organizations_url": "https://api.github.com/users/shayd-versa/orgs",
+          "repos_url": "https://api.github.com/users/shayd-versa/repos",
+          "events_url": "https://api.github.com/users/shayd-versa/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/shayd-versa/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter"
+      }
+    ],
+    "comments": 4,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "score": 8.8
+    },
+    "epss": {
+      "percentage": 0.00343,
+      "percentile": 0.29474
+    }
+  },
+  {
+    "ghsa_id": "GHSA-4wvr-f35r-f8w4",
+    "cve_id": "CVE-2026-100579",
+    "url": "https://api.github.com/advisories/GHSA-4wvr-f35r-f8w4",
+    "html_url": "https://github.com/advisories/GHSA-4wvr-f35r-f8w4",
+    "summary": "OpenClaw : message.action could trust spoofed requester provenance",
+    "description": "### Summary\n\n`message.action` could trust spoofed requester provenance. In affected versions, a write-scoped caller in an identity-bearing Gateway deployment could supply another sender's identifier to channel authorization checks.\n\nThis advisory is scoped to Gateway authentication modes that honor caller identity and narrower operator scopes. Shared-secret token and password callers are full trusted operators under OpenClaw's security model.\n\n### Impact\n\nA write-scoped caller could invoke a channel action under spoofed requester identity and reach operations that the channel adapter would have denied to the real caller. Practical impact depends on the enabled channel, action, and target account permissions.\n\n### Patched Versions\n\nThe first stable patched version is `2026.7.1`.\n\n### Mitigations\n\nupgrade to `openclaw@2026.7.1` or later. Before upgrading, restrict `message.action` access to administrators in identity-bearing deployments and disable sensitive channel actions that rely on requester identity.",
+    "type": "reviewed",
+    "severity": "high",
+    "repository_advisory_url": "https://api.github.com/repos/openclaw/openclaw/security-advisories/GHSA-4wvr-f35r-f8w4",
+    "source_code_location": "https://github.com/openclaw/openclaw",
+    "identifiers": [
+      {
+        "value": "GHSA-4wvr-f35r-f8w4",
+        "type": "GHSA"
+      },
+      {
+        "value": "CVE-2026-100579",
+        "type": "CVE"
+      }
+    ],
+    "references": [
+      "https://github.com/openclaw/openclaw/security/advisories/GHSA-4wvr-f35r-f8w4",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-100579",
+      "https://github.com/openclaw/openclaw/pull/102031",
+      "https://github.com/openclaw/openclaw/commit/e25fa79c5d1975dacb261ae7819e416702fea446",
+      "https://github.com/openclaw/openclaw/releases/tag/v2026.7.1",
+      "https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-authentication-bypass-via-spoofed-requester",
+      "https://github.com/advisories/GHSA-4wvr-f35r-f8w4"
+    ],
+    "published_at": "2026-12-22T22:44:44Z",
+    "updated_at": "2026-12-22T22:44:47Z",
+    "github_reviewed_at": "2026-12-22T22:44:44Z",
+    "nvd_published_at": null,
+    "withdrawn_at": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "openclaw"
+        },
+        "vulnerable_version_range": "< 2026.7.1",
+        "first_patched_version": "2026.7.1",
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:L",
+        "score": 7.6
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-639",
+        "name": "Authorization Bypass Through User-Controlled Key"
+      },
+      {
+        "cwe_id": "CWE-863",
+        "name": "Incorrect Authorization"
+      }
+    ],
+    "credits": [],
+    "comments": 1,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:L",
+      "score": 7.6
+    },
+    "epss": {
+      "percentage": 0.00228,
+      "percentile": 0.14455
+    }
+  },
+  {
+    "ghsa_id": "GHSA-72p2-79fg-pvph",
+    "cve_id": "CVE-2026-100574",
+    "url": "https://api.github.com/advisories/GHSA-72p2-79fg-pvph",
+    "html_url": "https://github.com/advisories/GHSA-72p2-79fg-pvph",
+    "summary": "OpenClaw: Trusted-host DNS checks could admit unspecified addresses",
+    "description": "### Summary\n\nTrusted-host DNS checks could admit unspecified addresses. In affected versions, a trusted hostname that resolved to `0.0.0.0` or `::` could connect to a loopback service despite OpenClaw's SSRF destination checks.\n\nThis advisory is scoped to fetches that use the trusted-host DNS recheck. It does not change OpenClaw's trusted-operator model: authenticated Gateway operators, installed plugins, and intentional local execution surfaces remain trusted unless a separate policy, approval, allowlist, sandbox, or auth boundary is crossed.\n\n### Impact\n\nWhen an attacker could influence DNS for an allowed hostname, a guarded fetch could reach a service bound only to loopback and disclose its response. Practical impact depends on the reachable service and the data it returns.\n\n### Patched Versions\n\nThe first stable patched version is `2026.8.1`.\n\n### Mitigations\n\nupgrade to `openclaw@2026.8.1` or later. Before upgrading, avoid trusting hostnames whose DNS answers are outside the operator's control.",
+    "type": "reviewed",
+    "severity": "medium",
+    "repository_advisory_url": "https://api.github.com/repos/openclaw/openclaw/security-advisories/GHSA-72p2-79fg-pvph",
+    "source_code_location": "https://github.com/openclaw/openclaw",
+    "identifiers": [
+      {
+        "value": "GHSA-72p2-79fg-pvph",
+        "type": "GHSA"
+      },
+      {
+        "value": "CVE-2026-100574",
+        "type": "CVE"
+      }
+    ],
+    "references": [
+      "https://github.com/openclaw/openclaw/security/advisories/GHSA-72p2-79fg-pvph",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-100574",
+      "https://github.com/openclaw/openclaw/pull/103075",
+      "https://github.com/openclaw/openclaw/commit/c70f3d0dae52545e056eaa198bd4675b45f7f772",
+      "https://github.com/openclaw/openclaw/releases/tag/v2026.8.1",
+      "https://www.vulncheck.com/advisories/openclaw-before-2026.8.1-ssrf-via-trusted-host-dns",
+      "https://github.com/advisories/GHSA-72p2-79fg-pvph"
+    ],
+    "published_at": "2026-12-22T22:44:16Z",
+    "updated_at": "2026-12-22T22:44:21Z",
+    "github_reviewed_at": "2026-12-22T22:44:16Z",
+    "nvd_published_at": null,
+    "withdrawn_at": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "openclaw"
+        },
+        "vulnerable_version_range": "< 2026.8.1",
+        "first_patched_version": "2026.8.1",
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "score": 5.9
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-918",
+        "name": "Server-Side Request Forgery"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "qc9c",
+          "id": 136676372,
+          "node_id": "U_kgDOCCWEFA",
+          "avatar_url": "https://avatars.githubusercontent.com/u/136676372?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/qc9c",
+          "html_url": "https://github.com/qc9c",
+          "followers_url": "https://api.github.com/users/qc9c/followers",
+          "following_url": "https://api.github.com/users/qc9c/following{/other_user}",
+          "gists_url": "https://api.github.com/users/qc9c/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/qc9c/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/qc9c/subscriptions",
+          "organizations_url": "https://api.github.com/users/qc9c/orgs",
+          "repos_url": "https://api.github.com/users/qc9c/repos",
+          "events_url": "https://api.github.com/users/qc9c/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/qc9c/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter"
+      }
+    ],
+    "comments": 1,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "score": 5.9
+    },
+    "epss": {
+      "percentage": 0.0023,
+      "percentile": 0.14486
+    }
+  },
+  {
+    "ghsa_id": "GHSA-5mrc-77hj-xjxv",
+    "cve_id": "CVE-2026-100570",
+    "url": "https://api.github.com/advisories/GHSA-5mrc-77hj-xjxv",
+    "html_url": "https://github.com/advisories/GHSA-5mrc-77hj-xjxv",
+    "summary": "OpenClaw: Workspace Cloud SDK arguments could execute code during Gmail setup",
+    "description": "### Summary\n\nWorkspace Cloud SDK arguments could execute code during Gmail setup. In affected versions, an untrusted workspace `.env` could set `CLOUDSDK_PYTHON_ARGS`. Gmail setup inherited that value when starting `gcloud`, whose launcher passed it as arguments to Python.\n\nThis advisory is scoped to operators who started OpenClaw in attacker-controlled workspace content and then invoked the Gmail setup flow.\n\n### Impact\n\nA crafted `CLOUDSDK_PYTHON_ARGS` value could make the trusted Python interpreter execute attacker-supplied code when Gmail setup ran `gcloud`. The code ran with the OpenClaw host user's permissions and could read credentials, modify files, or start other processes.\n\n### Patched Versions\n\nThe first stable patched version is `2026.8.1`.\n\n### Mitigations\n\nUpgrade to `openclaw@2026.8.1` or later. Before upgrading, run Gmail setup only from trusted workspaces and clear inherited `CLOUDSDK_*` variables before invoking it.",
+    "type": "reviewed",
+    "severity": "high",
+    "repository_advisory_url": "https://api.github.com/repos/openclaw/openclaw/security-advisories/GHSA-5mrc-77hj-xjxv",
+    "source_code_location": "https://github.com/openclaw/openclaw",
+    "identifiers": [
+      {
+        "value": "GHSA-5mrc-77hj-xjxv",
+        "type": "GHSA"
+      },
+      {
+        "value": "CVE-2026-100570",
+        "type": "CVE"
+      }
+    ],
+    "references": [
+      "https://github.com/openclaw/openclaw/security/advisories/GHSA-5mrc-77hj-xjxv",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-100570",
+      "https://github.com/openclaw/openclaw/pull/103918",
+      "https://github.com/openclaw/openclaw/commit/99ca3599d61d403bda604d6bd4b40b4777fda33c",
+      "https://github.com/openclaw/openclaw/releases/tag/v2026.8.1",
+      "https://www.vulncheck.com/advisories/openclaw-before-2026.8.1-remote-code-execution-via-cloudsdk-python-args",
+      "https://github.com/advisories/GHSA-5mrc-77hj-xjxv"
+    ],
+    "published_at": "2026-12-22T22:43:47Z",
+    "updated_at": "2026-12-22T22:43:50Z",
+    "github_reviewed_at": "2026-12-22T22:43:47Z",
+    "nvd_published_at": null,
+    "withdrawn_at": null,
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "openclaw"
+        },
+        "vulnerable_version_range": ">= 2026.3.28, < 2026.8.1",
+        "first_patched_version": "2026.8.1",
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "score": 7.8
+      },
+      "cvss_v4": {
+        "vector_string": null,
+        "score": 0.0
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-88",
+        "name": "Improper Neutralization of Argument Delimiters in a Command"
+      },
+      {
+        "cwe_id": "CWE-94",
+        "name": "Improper Control of Generation of Code"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "qc9c",
+          "id": 136676372,
+          "node_id": "U_kgDOCCWEFA",
+          "avatar_url": "https://avatars.githubusercontent.com/u/136676372?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/qc9c",
+          "html_url": "https://github.com/qc9c",
+          "followers_url": "https://api.github.com/users/qc9c/followers",
+          "following_url": "https://api.github.com/users/qc9c/following{/other_user}",
+          "gists_url": "https://api.github.com/users/qc9c/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/qc9c/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/qc9c/subscriptions",
+          "organizations_url": "https://api.github.com/users/qc9c/orgs",
+          "repos_url": "https://api.github.com/users/qc9c/repos",
+          "events_url": "https://api.github.com/users/qc9c/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/qc9c/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "reporter"
+      }
+    ],
+    "comments": 1,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "score": 7.8
+    },
+    "epss": {
+      "percentage": 0.00134,
+      "percentile": 0.03141
+    }
+  },
+  {
     "ghsa_id": "GHSA-3x84-qq85-fj65",
     "cve_id": "CVE-2026-62197",
     "url": "https://api.github.com/advisories/GHSA-3x84-qq85-fj65",
@@ -99,6 +799,528 @@
     }
   },
   {
+    "ghsa_id": "GHSA-6c5g-hrqv-57wr",
+    "cve_id": null,
+    "url": "https://api.github.com/advisories/GHSA-6c5g-hrqv-57wr",
+    "html_url": "https://github.com/advisories/GHSA-6c5g-hrqv-57wr",
+    "summary": "Duplicate Advisory: OpenClaw OpenShell file-system bridge contains TOCTOU races in local mirror operations",
+    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-crg9-c62w-j2p5. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw (npm package 'openclaw') before 2026.7.1 is vulnerable to a time-of-check time-of-use race condition in OpenShell local mirror filesystem mutation operations. The remove, mkdir, and rename operations could act on a different filesystem target after OpenClaw completed its sandbox path-safety check, if the path is changed concurrently. An attacker able to win the race can cause a sandboxed operation to delete, create, or rename a host path outside the intended mirror root with the permissions of the OpenClaw process user. This does not require an operator to have granted host filesystem access outside the sandbox. The issue is fixed in 2026.7.1.",
+    "type": "reviewed",
+    "severity": "high",
+    "repository_advisory_url": null,
+    "source_code_location": "",
+    "identifiers": [
+      {
+        "value": "GHSA-6c5g-hrqv-57wr",
+        "type": "GHSA"
+      }
+    ],
+    "references": [
+      "https://github.com/openclaw/openclaw/security/advisories/GHSA-crg9-c62w-j2p5",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-100597",
+      "https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-path-traversal-via-filesystem-race",
+      "https://github.com/advisories/GHSA-6c5g-hrqv-57wr"
+    ],
+    "published_at": "2026-09-26T03:30:28Z",
+    "updated_at": "2026-12-22T22:46:10Z",
+    "github_reviewed_at": "2026-12-22T22:46:06Z",
+    "nvd_published_at": "2026-09-26T03:17:08Z",
+    "withdrawn_at": "2026-12-22T22:46:06Z",
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "openclaw"
+        },
+        "vulnerable_version_range": "< 2026.7.1",
+        "first_patched_version": null,
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+        "score": 7.8
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:L/AC:H/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 8.8
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-367",
+        "name": "Time-of-check Time-of-use (TOCTOU) Race Condition"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "F404X",
+          "id": 73242231,
+          "node_id": "MDQ6VXNlcjczMjQyMjMx",
+          "avatar_url": "https://avatars.githubusercontent.com/u/73242231?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/F404X",
+          "html_url": "https://github.com/F404X",
+          "followers_url": "https://api.github.com/users/F404X/followers",
+          "following_url": "https://api.github.com/users/F404X/following{/other_user}",
+          "gists_url": "https://api.github.com/users/F404X/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/F404X/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/F404X/subscriptions",
+          "organizations_url": "https://api.github.com/users/F404X/orgs",
+          "repos_url": "https://api.github.com/users/F404X/repos",
+          "events_url": "https://api.github.com/users/F404X/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/F404X/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "analyst"
+      }
+    ],
+    "comments": 0,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "score": 7.8
+    }
+  },
+  {
+    "ghsa_id": "GHSA-hh5c-9248-jvc5",
+    "cve_id": null,
+    "url": "https://api.github.com/advisories/GHSA-hh5c-9248-jvc5",
+    "html_url": "https://github.com/advisories/GHSA-hh5c-9248-jvc5",
+    "summary": "Duplicate Advisory: OpenClaw group activation changes insufficiently restrict privileged policy updates",
+    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-q9j5-4xr6-xqqw. This link is maintained to preserve external references.\n\n## Original Description\n\nOpenClaw (npm package `openclaw`) before 2026.7.1 does not enforce the documented owner-only requirement for persistent `/activation` policy changes in group channels. An authorized non-owner channel sender can change whether the agent requires mention-based activation, causing the agent to respond more broadly in the group (exposing its responses to additional group traffic) or suppressing expected activation behavior until an owner restores the intended setting. The issue is fixed in version 2026.7.1.",
+    "type": "reviewed",
+    "severity": "medium",
+    "repository_advisory_url": null,
+    "source_code_location": "",
+    "identifiers": [
+      {
+        "value": "GHSA-hh5c-9248-jvc5",
+        "type": "GHSA"
+      }
+    ],
+    "references": [
+      "https://github.com/openclaw/openclaw/security/advisories/GHSA-q9j5-4xr6-xqqw",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-100593",
+      "https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-authentication-bypass-via-activation",
+      "https://github.com/advisories/GHSA-hh5c-9248-jvc5"
+    ],
+    "published_at": "2026-09-26T03:30:28Z",
+    "updated_at": "2026-12-22T22:45:32Z",
+    "github_reviewed_at": "2026-12-22T22:45:29Z",
+    "nvd_published_at": "2026-09-26T03:17:07Z",
+    "withdrawn_at": "2026-12-22T22:45:29Z",
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "openclaw"
+        },
+        "vulnerable_version_range": "< 2026.7.1",
+        "first_patched_version": null,
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+        "score": 5.4
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 5.3
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-862",
+        "name": "Missing Authorization"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "satyam-umrao",
+          "id": 174041774,
+          "node_id": "U_kgDOCl-qrg",
+          "avatar_url": "https://avatars.githubusercontent.com/u/174041774?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/satyam-umrao",
+          "html_url": "https://github.com/satyam-umrao",
+          "followers_url": "https://api.github.com/users/satyam-umrao/followers",
+          "following_url": "https://api.github.com/users/satyam-umrao/following{/other_user}",
+          "gists_url": "https://api.github.com/users/satyam-umrao/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/satyam-umrao/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/satyam-umrao/subscriptions",
+          "organizations_url": "https://api.github.com/users/satyam-umrao/orgs",
+          "repos_url": "https://api.github.com/users/satyam-umrao/repos",
+          "events_url": "https://api.github.com/users/satyam-umrao/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/satyam-umrao/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "analyst"
+      }
+    ],
+    "comments": 0,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "score": 5.4
+    }
+  },
+  {
+    "ghsa_id": "GHSA-mq3g-mch3-5cqc",
+    "cve_id": null,
+    "url": "https://api.github.com/advisories/GHSA-mq3g-mch3-5cqc",
+    "html_url": "https://github.com/advisories/GHSA-mq3g-mch3-5cqc",
+    "summary": "Duplicate Advisory: OpenClaw cron tool shell-execution guard can be bypassed with mixed-case payload kinds",
+    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-8xxh-v4vc-qvm4. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw (npm package 'openclaw') before 2026.7.1 improperly handles case sensitivity in the model-facing cron tool: a mixed-case payload kind can pass the agent-facing shell-execution guard and later normalize into a command job. An actor able to steer a tool-enabled agent can therefore create a persistent cron job that executes attacker-selected commands with the privileges of the OpenClaw process user, resulting in access to host files and credentials and impact to scheduled service availability. The issue is limited to cron jobs created or edited through the model-facing cron tool; direct CLI and authorized Gateway scheduling surfaces are trusted operator controls. Fixed in 2026.7.1.",
+    "type": "reviewed",
+    "severity": "high",
+    "repository_advisory_url": null,
+    "source_code_location": "",
+    "identifiers": [
+      {
+        "value": "GHSA-mq3g-mch3-5cqc",
+        "type": "GHSA"
+      }
+    ],
+    "references": [
+      "https://github.com/openclaw/openclaw/security/advisories/GHSA-8xxh-v4vc-qvm4",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-100580",
+      "https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-remote-code-execution-via-cron-tool",
+      "https://github.com/advisories/GHSA-mq3g-mch3-5cqc"
+    ],
+    "published_at": "2026-09-26T03:30:27Z",
+    "updated_at": "2026-12-22T22:45:00Z",
+    "github_reviewed_at": "2026-12-22T22:44:56Z",
+    "nvd_published_at": "2026-09-26T03:17:05Z",
+    "withdrawn_at": "2026-12-22T22:44:56Z",
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "openclaw"
+        },
+        "vulnerable_version_range": "< 2026.7.1",
+        "first_patched_version": null,
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+        "score": 8.8
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 8.7
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-178",
+        "name": "Improper Handling of Case Sensitivity"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "F404X",
+          "id": 73242231,
+          "node_id": "MDQ6VXNlcjczMjQyMjMx",
+          "avatar_url": "https://avatars.githubusercontent.com/u/73242231?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/F404X",
+          "html_url": "https://github.com/F404X",
+          "followers_url": "https://api.github.com/users/F404X/followers",
+          "following_url": "https://api.github.com/users/F404X/following{/other_user}",
+          "gists_url": "https://api.github.com/users/F404X/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/F404X/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/F404X/subscriptions",
+          "organizations_url": "https://api.github.com/users/F404X/orgs",
+          "repos_url": "https://api.github.com/users/F404X/repos",
+          "events_url": "https://api.github.com/users/F404X/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/F404X/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "analyst"
+      }
+    ],
+    "comments": 0,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "score": 8.8
+    }
+  },
+  {
+    "ghsa_id": "GHSA-6462-h5cx-j55p",
+    "cve_id": null,
+    "url": "https://api.github.com/advisories/GHSA-6462-h5cx-j55p",
+    "html_url": "https://github.com/advisories/GHSA-6462-h5cx-j55p",
+    "summary": "Duplicate Advisory:OpenClaw Gateway message.action requesters could spoof privileged sender identities on some channels",
+    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0<insert GHSA>. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw (npm package 'openclaw') before 2026.7.1 incorrectly trusts requester provenance in message.action. In identity-bearing Gateway deployments (authentication modes that honor caller identity and narrower operator scopes), a write-scoped caller can supply another sender's identifier to the channel authorization checks and invoke a channel action under that spoofed requester identity, reaching operations the channel adapter would have denied to the real caller. Practical impact depends on the enabled channel, the action, and the target account's permissions. Shared-secret token and password callers are full trusted operators under OpenClaw's security model and are out of scope. The issue is fixed in 2026.7.1; as a workaround, restrict message.action to administrators and disable sensitive channel actions that rely on requester identity.",
+    "type": "reviewed",
+    "severity": "high",
+    "repository_advisory_url": null,
+    "source_code_location": "",
+    "identifiers": [
+      {
+        "value": "GHSA-6462-h5cx-j55p",
+        "type": "GHSA"
+      }
+    ],
+    "references": [
+      "https://github.com/openclaw/openclaw/security/advisories/GHSA-4wvr-f35r-f8w4",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-100579",
+      "https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-authentication-bypass-via-spoofed-requester",
+      "https://github.com/advisories/GHSA-6462-h5cx-j55p"
+    ],
+    "published_at": "2026-09-26T03:30:27Z",
+    "updated_at": "2026-12-22T22:44:30Z",
+    "github_reviewed_at": "2026-12-22T22:44:28Z",
+    "nvd_published_at": "2026-09-26T03:17:05Z",
+    "withdrawn_at": "2026-12-22T22:44:28Z",
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "openclaw"
+        },
+        "vulnerable_version_range": "< 2026.7.1",
+        "first_patched_version": null,
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:L",
+        "score": 7.6
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 7.2
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-639",
+        "name": "Authorization Bypass Through User-Controlled Key"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "F404X",
+          "id": 73242231,
+          "node_id": "MDQ6VXNlcjczMjQyMjMx",
+          "avatar_url": "https://avatars.githubusercontent.com/u/73242231?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/F404X",
+          "html_url": "https://github.com/F404X",
+          "followers_url": "https://api.github.com/users/F404X/followers",
+          "following_url": "https://api.github.com/users/F404X/following{/other_user}",
+          "gists_url": "https://api.github.com/users/F404X/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/F404X/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/F404X/subscriptions",
+          "organizations_url": "https://api.github.com/users/F404X/orgs",
+          "repos_url": "https://api.github.com/users/F404X/repos",
+          "events_url": "https://api.github.com/users/F404X/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/F404X/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "analyst"
+      }
+    ],
+    "comments": 0,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:L",
+      "score": 7.6
+    }
+  },
+  {
+    "ghsa_id": "GHSA-g53g-fv6q-g8f9",
+    "cve_id": null,
+    "url": "https://api.github.com/advisories/GHSA-g53g-fv6q-g8f9",
+    "html_url": "https://github.com/advisories/GHSA-g53g-fv6q-g8f9",
+    "summary": "Duplicate Advisory: OpenClaw Gmail setup inherits workspace-controlled gcloud Python arguments",
+    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-5mrc-77hj-xjxv. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw (npm package 'openclaw') versions >= 2026.3.28 and < 2026.8.1 allow an untrusted workspace .env file to set the CLOUDSDK_PYTHON_ARGS environment variable. When an operator starts OpenClaw in attacker-controlled workspace content and then runs the Gmail setup flow, that value is inherited when gcloud is launched, and the gcloud launcher passes it as arguments to the trusted Python interpreter. A crafted CLOUDSDK_PYTHON_ARGS value can therefore cause Python to execute attacker-supplied code with the OpenClaw host user's permissions, allowing credentials to be read, files to be modified, or other processes to be started. This issue is fixed in version 2026.8.1; as a workaround, run Gmail setup only from trusted workspaces and clear inherited CLOUDSDK_* variables beforehand.",
+    "type": "reviewed",
+    "severity": "high",
+    "repository_advisory_url": null,
+    "source_code_location": "",
+    "identifiers": [
+      {
+        "value": "GHSA-g53g-fv6q-g8f9",
+        "type": "GHSA"
+      }
+    ],
+    "references": [
+      "https://github.com/openclaw/openclaw/security/advisories/GHSA-5mrc-77hj-xjxv",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-100570",
+      "https://www.vulncheck.com/advisories/openclaw-before-2026.8.1-remote-code-execution-via-cloudsdk-python-args",
+      "https://github.com/advisories/GHSA-g53g-fv6q-g8f9"
+    ],
+    "published_at": "2026-09-26T03:30:26Z",
+    "updated_at": "2026-12-22T22:36:15Z",
+    "github_reviewed_at": "2026-12-22T22:36:12Z",
+    "nvd_published_at": "2026-09-26T03:17:04Z",
+    "withdrawn_at": "2026-12-22T22:36:12Z",
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "openclaw"
+        },
+        "vulnerable_version_range": ">= 2026.3.28, < 2026.8.1",
+        "first_patched_version": null,
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "score": 7.8
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 8.5
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-88",
+        "name": "Improper Neutralization of Argument Delimiters in a Command"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "F404X",
+          "id": 73242231,
+          "node_id": "MDQ6VXNlcjczMjQyMjMx",
+          "avatar_url": "https://avatars.githubusercontent.com/u/73242231?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/F404X",
+          "html_url": "https://github.com/F404X",
+          "followers_url": "https://api.github.com/users/F404X/followers",
+          "following_url": "https://api.github.com/users/F404X/following{/other_user}",
+          "gists_url": "https://api.github.com/users/F404X/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/F404X/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/F404X/subscriptions",
+          "organizations_url": "https://api.github.com/users/F404X/orgs",
+          "repos_url": "https://api.github.com/users/F404X/repos",
+          "events_url": "https://api.github.com/users/F404X/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/F404X/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "analyst"
+      }
+    ],
+    "comments": 0,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "score": 7.8
+    }
+  },
+  {
+    "ghsa_id": "GHSA-97x7-r22f-j42v",
+    "cve_id": null,
+    "url": "https://api.github.com/advisories/GHSA-97x7-r22f-j42v",
+    "html_url": "https://github.com/advisories/GHSA-97x7-r22f-j42v",
+    "summary": "Duplicate Advisory: OpenClaw trusted-host SSRF protection accepts unspecified DNS results",
+    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-72p2-79fg-pvph. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw (npm package 'openclaw') before 2026.8.1 contains a server-side request forgery vulnerability in its trusted-host DNS checks. For fetches that use the trusted-host DNS recheck, a trusted hostname that resolves to an unspecified address (0.0.0.0 or ::) bypasses the SSRF destination validation. An attacker who can influence DNS for an allowed hostname can therefore cause a guarded fetch to reach a service bound only to loopback and disclose its response; the practical impact depends on the reachable service and the data it returns. Fixed in 2026.8.1.",
+    "type": "reviewed",
+    "severity": "high",
+    "repository_advisory_url": null,
+    "source_code_location": "",
+    "identifiers": [
+      {
+        "value": "GHSA-97x7-r22f-j42v",
+        "type": "GHSA"
+      }
+    ],
+    "references": [
+      "https://github.com/openclaw/openclaw/security/advisories/GHSA-72p2-79fg-pvph",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-100574",
+      "https://www.vulncheck.com/advisories/openclaw-before-2026.8.1-ssrf-via-trusted-host-dns",
+      "https://github.com/advisories/GHSA-97x7-r22f-j42v"
+    ],
+    "published_at": "2026-09-26T03:30:26Z",
+    "updated_at": "2026-12-22T22:44:02Z",
+    "github_reviewed_at": "2026-12-22T22:44:00Z",
+    "nvd_published_at": "2026-09-26T03:17:04Z",
+    "withdrawn_at": "2026-12-22T22:44:00Z",
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "openclaw"
+        },
+        "vulnerable_version_range": "< 2026.8.1",
+        "first_patched_version": null,
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "score": 5.9
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 8.2
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-918",
+        "name": "Server-Side Request Forgery"
+      }
+    ],
+    "credits": [
+      {
+        "user": {
+          "login": "F404X",
+          "id": 73242231,
+          "node_id": "MDQ6VXNlcjczMjQyMjMx",
+          "avatar_url": "https://avatars.githubusercontent.com/u/73242231?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/F404X",
+          "html_url": "https://github.com/F404X",
+          "followers_url": "https://api.github.com/users/F404X/followers",
+          "following_url": "https://api.github.com/users/F404X/following{/other_user}",
+          "gists_url": "https://api.github.com/users/F404X/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/F404X/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/F404X/subscriptions",
+          "organizations_url": "https://api.github.com/users/F404X/orgs",
+          "repos_url": "https://api.github.com/users/F404X/repos",
+          "events_url": "https://api.github.com/users/F404X/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/F404X/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "type": "analyst"
+      }
+    ],
+    "comments": 0,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "score": 5.9
+    }
+  },
+  {
     "ghsa_id": "GHSA-jw7v-5mp7-ghgm",
     "cve_id": null,
     "url": "https://api.github.com/advisories/GHSA-jw7v-5mp7-ghgm",
@@ -158,6 +1380,72 @@
     "cvss": {
       "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:L/A:N",
       "score": 8.5
+    }
+  },
+  {
+    "ghsa_id": "GHSA-rwrg-63c8-2784",
+    "cve_id": null,
+    "url": "https://api.github.com/advisories/GHSA-rwrg-63c8-2784",
+    "html_url": "https://github.com/advisories/GHSA-rwrg-63c8-2784",
+    "summary": "Duplicate Advisory: OpenClaw workspace .env loading permits provider credential injection",
+    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-4pqj-3c56-5fqq. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw before 2026.5.28 contains a credential exposure vulnerability where workspace dotenv files can override provider credentials. Attackers with lower-trust access to configured input paths can expose sensitive data and credentials that should remain within trusted boundaries.",
+    "type": "reviewed",
+    "severity": "high",
+    "repository_advisory_url": null,
+    "source_code_location": "",
+    "identifiers": [
+      {
+        "value": "GHSA-rwrg-63c8-2784",
+        "type": "GHSA"
+      }
+    ],
+    "references": [
+      "https://github.com/openclaw/openclaw/security/advisories/GHSA-4pqj-3c56-5fqq",
+      "https://nvd.nist.gov/vuln/detail/CVE-2026-59261",
+      "https://www.vulncheck.com/advisories/openclaw-credential-override-via-workspace-dotenv-files",
+      "https://github.com/advisories/GHSA-rwrg-63c8-2784"
+    ],
+    "published_at": "2026-07-08T18:31:37Z",
+    "updated_at": "2026-12-22T22:46:37Z",
+    "github_reviewed_at": "2026-12-22T22:46:35Z",
+    "nvd_published_at": "2026-07-08T17:17:25Z",
+    "withdrawn_at": "2026-12-22T22:46:35Z",
+    "vulnerabilities": [
+      {
+        "package": {
+          "ecosystem": "npm",
+          "name": "openclaw"
+        },
+        "vulnerable_version_range": "< 2026.5.28",
+        "first_patched_version": null,
+        "vulnerable_functions": []
+      }
+    ],
+    "cvss_severities": {
+      "cvss_v3": {
+        "vector_string": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+        "score": 7.1
+      },
+      "cvss_v4": {
+        "vector_string": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+        "score": 8.4
+      }
+    },
+    "cwes": [
+      {
+        "cwe_id": "CWE-184",
+        "name": "Incomplete List of Disallowed Inputs"
+      },
+      {
+        "cwe_id": "CWE-522",
+        "name": "Insufficiently Protected Credentials"
+      }
+    ],
+    "credits": [],
+    "comments": 0,
+    "cvss": {
+      "vector_string": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+      "score": 7.1
     }
   },
   {
@@ -8552,874 +9840,6 @@
     "cvss": {
       "vector_string": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
       "score": 7.1
-    }
-  },
-  {
-    "ghsa_id": "GHSA-r7vv-6763-m739",
-    "cve_id": null,
-    "url": "https://api.github.com/advisories/GHSA-r7vv-6763-m739",
-    "html_url": "https://github.com/advisories/GHSA-r7vv-6763-m739",
-    "summary": "Duplicate Advisory: Skill-command dispatch could skip before-tool-call hooks",
-    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-68xw-r643-9p5w. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw before 2026.5.6 contains a hook bypass vulnerability where skill commands routed through the affected dispatch path skip before-tool-call hook coverage. Attackers can exploit this by sending skill commands through the vulnerable dispatch path to bypass hook-based auditing and policy enforcement mechanisms.",
-    "type": "reviewed",
-    "severity": "low",
-    "repository_advisory_url": null,
-    "source_code_location": "",
-    "identifiers": [
-      {
-        "value": "GHSA-r7vv-6763-m739",
-        "type": "GHSA"
-      }
-    ],
-    "references": [
-      "https://github.com/openclaw/openclaw/security/advisories/GHSA-68xw-r643-9p5w",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-53845",
-      "https://www.vulncheck.com/advisories/openclaw-skill-command-dispatch-hook-bypass-via-before-tool-call-hook-skipping",
-      "https://github.com/advisories/GHSA-r7vv-6763-m739"
-    ],
-    "published_at": "2026-06-16T21:31:58Z",
-    "updated_at": "2026-06-18T20:15:50Z",
-    "github_reviewed_at": "2026-06-18T20:15:49Z",
-    "nvd_published_at": "2026-06-16T19:17:01Z",
-    "withdrawn_at": "2026-06-18T20:15:49Z",
-    "vulnerabilities": [
-      {
-        "package": {
-          "ecosystem": "npm",
-          "name": "openclaw"
-        },
-        "vulnerable_version_range": "<= 2026.5.5",
-        "first_patched_version": null,
-        "vulnerable_functions": []
-      }
-    ],
-    "cvss_severities": {
-      "cvss_v3": {
-        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
-        "score": 4.3
-      },
-      "cvss_v4": {
-        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
-        "score": 2.3
-      }
-    },
-    "cwes": [
-      {
-        "cwe_id": "CWE-693",
-        "name": "Protection Mechanism Failure"
-      }
-    ],
-    "credits": [],
-    "comments": 0,
-    "cvss": {
-      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
-      "score": 4.3
-    }
-  },
-  {
-    "ghsa_id": "GHSA-c8w7-9w9h-x69q",
-    "cve_id": null,
-    "url": "https://api.github.com/advisories/GHSA-c8w7-9w9h-x69q",
-    "html_url": "https://github.com/advisories/GHSA-c8w7-9w9h-x69q",
-    "summary": "Duplicate Advisory: Slack reaction events could ignore reaction notification settings",
-    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-fcvx-5cxc-v5p8. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw before 2026.5.12 contains a notification bypass vulnerability allowing Slack reaction events to enter the agent pipeline despite disabled reaction notifications. Attackers can trigger unintended agent processing by sending reaction events when the feature is enabled, potentially leading to unauthorized processing of lower-trust input.",
-    "type": "reviewed",
-    "severity": "medium",
-    "repository_advisory_url": null,
-    "source_code_location": "",
-    "identifiers": [
-      {
-        "value": "GHSA-c8w7-9w9h-x69q",
-        "type": "GHSA"
-      }
-    ],
-    "references": [
-      "https://github.com/openclaw/openclaw/security/advisories/GHSA-fcvx-5cxc-v5p8",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-53851",
-      "https://www.vulncheck.com/advisories/openclaw-slack-reaction-event-notification-bypass",
-      "https://github.com/advisories/GHSA-c8w7-9w9h-x69q"
-    ],
-    "published_at": "2026-06-16T21:31:58Z",
-    "updated_at": "2026-06-18T20:13:00Z",
-    "github_reviewed_at": "2026-06-18T20:12:58Z",
-    "nvd_published_at": "2026-06-16T19:17:02Z",
-    "withdrawn_at": "2026-06-18T20:12:58Z",
-    "vulnerabilities": [
-      {
-        "package": {
-          "ecosystem": "npm",
-          "name": "openclaw"
-        },
-        "vulnerable_version_range": "<= 2026.5.7",
-        "first_patched_version": null,
-        "vulnerable_functions": []
-      }
-    ],
-    "cvss_severities": {
-      "cvss_v3": {
-        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-        "score": 5.3
-      },
-      "cvss_v4": {
-        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
-        "score": 6.3
-      }
-    },
-    "cwes": [
-      {
-        "cwe_id": "CWE-862",
-        "name": "Missing Authorization"
-      }
-    ],
-    "credits": [],
-    "comments": 0,
-    "cvss": {
-      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "score": 5.3
-    }
-  },
-  {
-    "ghsa_id": "GHSA-p44v-rx83-vjp4",
-    "cve_id": null,
-    "url": "https://api.github.com/advisories/GHSA-p44v-rx83-vjp4",
-    "html_url": "https://github.com/advisories/GHSA-p44v-rx83-vjp4",
-    "summary": "Duplicate Advisory: Discord allowFrom could bind to mutable display names",
-    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-cw4q-gqg5-g38h. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw before 2026.5.7 contains a privilege escalation vulnerability where the allowFrom feature improperly validates Discord account identity using mutable display names instead of immutable user IDs. Attackers with Discord accounts can change their display name to match a policy entry and gain unauthorized agent access intended for another Discord identity.",
-    "type": "reviewed",
-    "severity": "high",
-    "repository_advisory_url": null,
-    "source_code_location": "",
-    "identifiers": [
-      {
-        "value": "GHSA-p44v-rx83-vjp4",
-        "type": "GHSA"
-      }
-    ],
-    "references": [
-      "https://github.com/openclaw/openclaw/security/advisories/GHSA-cw4q-gqg5-g38h",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-53849",
-      "https://www.vulncheck.com/advisories/openclaw-privilege-escalation-via-mutable-discord-display-names-in-allowfrom",
-      "https://github.com/advisories/GHSA-p44v-rx83-vjp4"
-    ],
-    "published_at": "2026-06-16T21:31:58Z",
-    "updated_at": "2026-06-18T20:35:47Z",
-    "github_reviewed_at": "2026-06-18T20:35:46Z",
-    "nvd_published_at": "2026-06-16T19:17:02Z",
-    "withdrawn_at": "2026-06-18T20:35:46Z",
-    "vulnerabilities": [
-      {
-        "package": {
-          "ecosystem": "npm",
-          "name": "openclaw"
-        },
-        "vulnerable_version_range": "<= 2026.5.6",
-        "first_patched_version": null,
-        "vulnerable_functions": []
-      }
-    ],
-    "cvss_severities": {
-      "cvss_v3": {
-        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
-        "score": 8.1
-      },
-      "cvss_v4": {
-        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
-        "score": 8.6
-      }
-    },
-    "cwes": [
-      {
-        "cwe_id": "CWE-290",
-        "name": "Authentication Bypass by Spoofing"
-      }
-    ],
-    "credits": [],
-    "comments": 0,
-    "cvss": {
-      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
-      "score": 8.1
-    }
-  },
-  {
-    "ghsa_id": "GHSA-gw2c-6hcg-5g52",
-    "cve_id": null,
-    "url": "https://api.github.com/advisories/GHSA-gw2c-6hcg-5g52",
-    "html_url": "https://github.com/advisories/GHSA-gw2c-6hcg-5g52",
-    "summary": "Duplicate Advisory: Focus command could miss controlScope enforcement",
-    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-mpc8-jxjh-qpgh. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw before 2026.4.25 contains a control scope enforcement bypass vulnerability in the focus command that allows authenticated callers to execute the command without proper authorization checks. Attackers can trigger the focus command to change focus state outside intended caller authority, potentially enabling unauthorized operations depending on gateway configuration and input trust levels.",
-    "type": "reviewed",
-    "severity": "medium",
-    "repository_advisory_url": null,
-    "source_code_location": "",
-    "identifiers": [
-      {
-        "value": "GHSA-gw2c-6hcg-5g52",
-        "type": "GHSA"
-      }
-    ],
-    "references": [
-      "https://github.com/openclaw/openclaw/security/advisories/GHSA-mpc8-jxjh-qpgh",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-53850",
-      "https://www.vulncheck.com/advisories/openclaw-control-scope-enforcement-bypass-in-focus-command",
-      "https://github.com/advisories/GHSA-gw2c-6hcg-5g52"
-    ],
-    "published_at": "2026-06-16T21:31:58Z",
-    "updated_at": "2026-06-18T20:34:30Z",
-    "github_reviewed_at": "2026-06-18T20:34:29Z",
-    "nvd_published_at": "2026-06-16T19:17:02Z",
-    "withdrawn_at": "2026-06-18T20:34:29Z",
-    "vulnerabilities": [
-      {
-        "package": {
-          "ecosystem": "npm",
-          "name": "openclaw"
-        },
-        "vulnerable_version_range": "<= 2026.4.24",
-        "first_patched_version": null,
-        "vulnerable_functions": []
-      }
-    ],
-    "cvss_severities": {
-      "cvss_v3": {
-        "vector_string": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
-        "score": 5.5
-      },
-      "cvss_v4": {
-        "vector_string": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "score": 6.8
-      }
-    },
-    "cwes": [
-      {
-        "cwe_id": "CWE-862",
-        "name": "Missing Authorization"
-      }
-    ],
-    "credits": [],
-    "comments": 0,
-    "cvss": {
-      "vector_string": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
-      "score": 5.5
-    }
-  },
-  {
-    "ghsa_id": "GHSA-wrr6-p5r6-474m",
-    "cve_id": null,
-    "url": "https://api.github.com/advisories/GHSA-wrr6-p5r6-474m",
-    "html_url": "https://github.com/advisories/GHSA-wrr6-p5r6-474m",
-    "summary": "Duplicate Advisory: Exec allowlist could miss side effects from transparent command wrappers",
-    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-cwpp-5962-q4f6. This link is maintained to preserve external references.\n\n## Original Description\n\nOpenClaw before 2026.5.26 contains an exec allowlist bypass vulnerability allowing authenticated operators to execute wrapper-level side effects outside allowlisted command intent. Attackers can craft command requests that bypass allowlist validation by leveraging transparent command wrappers to perform unintended operations.",
-    "type": "reviewed",
-    "severity": "low",
-    "repository_advisory_url": null,
-    "source_code_location": "",
-    "identifiers": [
-      {
-        "value": "GHSA-wrr6-p5r6-474m",
-        "type": "GHSA"
-      }
-    ],
-    "references": [
-      "https://github.com/openclaw/openclaw/security/advisories/GHSA-cwpp-5962-q4f6",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-53848",
-      "https://www.vulncheck.com/advisories/openclaw-exec-allowlist-bypass-via-transparent-command-wrappers",
-      "https://github.com/advisories/GHSA-wrr6-p5r6-474m"
-    ],
-    "published_at": "2026-06-16T21:31:58Z",
-    "updated_at": "2026-06-18T20:10:15Z",
-    "github_reviewed_at": "2026-06-18T20:10:14Z",
-    "nvd_published_at": "2026-06-16T19:17:01Z",
-    "withdrawn_at": "2026-06-18T20:10:14Z",
-    "vulnerabilities": [
-      {
-        "package": {
-          "ecosystem": "npm",
-          "name": "openclaw"
-        },
-        "vulnerable_version_range": "<= 2026.5.22",
-        "first_patched_version": null,
-        "vulnerable_functions": []
-      }
-    ],
-    "cvss_severities": {
-      "cvss_v3": {
-        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
-        "score": 4.3
-      },
-      "cvss_v4": {
-        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
-        "score": 2.3
-      }
-    },
-    "cwes": [
-      {
-        "cwe_id": "CWE-184",
-        "name": "Incomplete List of Disallowed Inputs"
-      }
-    ],
-    "credits": [],
-    "comments": 0,
-    "cvss": {
-      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
-      "score": 4.3
-    }
-  },
-  {
-    "ghsa_id": "GHSA-58wc-8wrv-xp9j",
-    "cve_id": null,
-    "url": "https://api.github.com/advisories/GHSA-58wc-8wrv-xp9j",
-    "html_url": "https://github.com/advisories/GHSA-58wc-8wrv-xp9j",
-    "summary": "Duplicate Advisory: Active Memory write scope could mutate global config",
-    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-x629-46cc-7xgw. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw before 2026.5.6 contains a privilege escalation vulnerability in the Active Memory write scope that allows Gateway operators with operator.write access to modify global configuration without requiring operator.admin privileges. Attackers with operator.write access can exploit insufficient scope validation to apply unauthorized configuration changes beyond the intended write scope.",
-    "type": "reviewed",
-    "severity": "medium",
-    "repository_advisory_url": null,
-    "source_code_location": "",
-    "identifiers": [
-      {
-        "value": "GHSA-58wc-8wrv-xp9j",
-        "type": "GHSA"
-      }
-    ],
-    "references": [
-      "https://github.com/openclaw/openclaw/security/advisories/GHSA-x629-46cc-7xgw",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-53847",
-      "https://www.vulncheck.com/advisories/openclaw-privilege-escalation-via-active-memory-write-scope",
-      "https://github.com/advisories/GHSA-58wc-8wrv-xp9j"
-    ],
-    "published_at": "2026-06-16T21:31:58Z",
-    "updated_at": "2026-06-18T20:15:00Z",
-    "github_reviewed_at": "2026-06-18T20:14:57Z",
-    "nvd_published_at": "2026-06-16T19:17:01Z",
-    "withdrawn_at": "2026-06-18T20:14:57Z",
-    "vulnerabilities": [
-      {
-        "package": {
-          "ecosystem": "npm",
-          "name": "openclaw"
-        },
-        "vulnerable_version_range": "<= 2026.5.5",
-        "first_patched_version": null,
-        "vulnerable_functions": []
-      }
-    ],
-    "cvss_severities": {
-      "cvss_v3": {
-        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L",
-        "score": 5.4
-      },
-      "cvss_v4": {
-        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "score": 5.3
-      }
-    },
-    "cwes": [
-      {
-        "cwe_id": "CWE-266",
-        "name": "Incorrect Privilege Assignment"
-      }
-    ],
-    "credits": [],
-    "comments": 0,
-    "cvss": {
-      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L",
-      "score": 5.4
-    }
-  },
-  {
-    "ghsa_id": "GHSA-9fr2-p65v-gqxq",
-    "cve_id": null,
-    "url": "https://api.github.com/advisories/GHSA-9fr2-p65v-gqxq",
-    "html_url": "https://github.com/advisories/GHSA-9fr2-p65v-gqxq",
-    "summary": "Duplicate Advisory: Workspace .env CLOUDSDK_PYTHON could influence Gmail setup gcloud execution",
-    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-fq9j-vw4w-fr6v. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw before 2026.5.2 contains an environment variable injection vulnerability allowing workspace .env files to influence Python runtime selection through CLOUDSDK_PYTHON during Gmail setup gcloud execution. Attackers with repository access can manipulate the CLOUDSDK_PYTHON variable to execute setup through unintended local Python paths, potentially enabling arbitrary code execution.",
-    "type": "reviewed",
-    "severity": "high",
-    "repository_advisory_url": null,
-    "source_code_location": "",
-    "identifiers": [
-      {
-        "value": "GHSA-9fr2-p65v-gqxq",
-        "type": "GHSA"
-      }
-    ],
-    "references": [
-      "https://github.com/openclaw/openclaw/security/advisories/GHSA-fq9j-vw4w-fr6v",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-53842",
-      "https://www.vulncheck.com/advisories/openclaw-arbitrary-python-runtime-execution-via-cloudsdk-python-environment-variable",
-      "https://github.com/advisories/GHSA-9fr2-p65v-gqxq"
-    ],
-    "published_at": "2026-06-16T21:31:57Z",
-    "updated_at": "2026-06-18T13:04:00Z",
-    "github_reviewed_at": "2026-06-18T13:03:59Z",
-    "nvd_published_at": "2026-06-16T19:17:01Z",
-    "withdrawn_at": "2026-06-18T13:03:59Z",
-    "vulnerabilities": [
-      {
-        "package": {
-          "ecosystem": "pip",
-          "name": "openclaw"
-        },
-        "vulnerable_version_range": "< 2026.5.2",
-        "first_patched_version": null,
-        "vulnerable_functions": []
-      }
-    ],
-    "cvss_severities": {
-      "cvss_v3": {
-        "vector_string": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
-        "score": 7.1
-      },
-      "cvss_v4": {
-        "vector_string": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "score": 7.0
-      }
-    },
-    "cwes": [
-      {
-        "cwe_id": "CWE-426",
-        "name": "Untrusted Search Path"
-      }
-    ],
-    "credits": [],
-    "comments": 0,
-    "cvss": {
-      "vector_string": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
-      "score": 7.1
-    }
-  },
-  {
-    "ghsa_id": "GHSA-wrmq-9fc4-gwwj",
-    "cve_id": null,
-    "url": "https://api.github.com/advisories/GHSA-wrmq-9fc4-gwwj",
-    "html_url": "https://github.com/advisories/GHSA-wrmq-9fc4-gwwj",
-    "summary": "Duplicate Advisory: Pairing-scoped device session could restore revoked node token authority",
-    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-q99w-vh6v-q3v7. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw before 2026.5.26 contains an authorization bypass vulnerability where a surviving pairing-scoped device session can re-establish node token authority after revocation. Attackers with a paired device can regain WebSocket node-level access without renewed approval, weakening revocation controls and maintaining unauthorized access longer than intended.",
-    "type": "reviewed",
-    "severity": "high",
-    "repository_advisory_url": null,
-    "source_code_location": "https://github.com/openclaw/openclaw",
-    "identifiers": [
-      {
-        "value": "GHSA-wrmq-9fc4-gwwj",
-        "type": "GHSA"
-      }
-    ],
-    "references": [
-      "https://github.com/openclaw/openclaw/security/advisories/GHSA-q99w-vh6v-q3v7",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-53843",
-      "https://www.vulncheck.com/advisories/openclaw-node-token-revocation-bypass-via-pairing-scoped-device-session",
-      "https://github.com/advisories/GHSA-wrmq-9fc4-gwwj"
-    ],
-    "published_at": "2026-06-16T21:31:57Z",
-    "updated_at": "2026-06-18T13:03:04Z",
-    "github_reviewed_at": "2026-06-18T13:03:03Z",
-    "nvd_published_at": "2026-06-16T19:17:01Z",
-    "withdrawn_at": "2026-06-18T13:03:03Z",
-    "vulnerabilities": [
-      {
-        "package": {
-          "ecosystem": "npm",
-          "name": "openclaw"
-        },
-        "vulnerable_version_range": "< 2026.5.26",
-        "first_patched_version": null,
-        "vulnerable_functions": []
-      }
-    ],
-    "cvss_severities": {
-      "cvss_v3": {
-        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "score": 8.8
-      },
-      "cvss_v4": {
-        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "score": 8.7
-      }
-    },
-    "cwes": [
-      {
-        "cwe_id": "CWE-613",
-        "name": "Insufficient Session Expiration"
-      }
-    ],
-    "credits": [],
-    "comments": 0,
-    "cvss": {
-      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "score": 8.8
-    }
-  },
-  {
-    "ghsa_id": "GHSA-x7cf-6gp3-q5f8",
-    "cve_id": null,
-    "url": "https://api.github.com/advisories/GHSA-x7cf-6gp3-q5f8",
-    "html_url": "https://github.com/advisories/GHSA-x7cf-6gp3-q5f8",
-    "summary": "Duplicate Advisory: MCP Streamable HTTP redirects could forward configured custom headers to another origin",
-    "description": "## Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-rjxq-qqhf-8hwh. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw before 2026.5.12 contains an information disclosure vulnerability in streamable-http MCP servers that forwards operator-configured custom headers during cross-origin redirects. Attackers controlling or compromising an MCP endpoint can redirect requests to exfiltrate sensitive headers like API keys or tenant-routing credentials to attacker-controlled origins.",
-    "type": "reviewed",
-    "severity": "medium",
-    "repository_advisory_url": null,
-    "source_code_location": "",
-    "identifiers": [
-      {
-        "value": "GHSA-x7cf-6gp3-q5f8",
-        "type": "GHSA"
-      }
-    ],
-    "references": [
-      "https://github.com/openclaw/openclaw/security/advisories/GHSA-rjxq-qqhf-8hwh",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-53840",
-      "https://www.vulncheck.com/advisories/openclaw-custom-header-leakage-via-mcp-streamable-http-cross-origin-redirects",
-      "https://github.com/advisories/GHSA-x7cf-6gp3-q5f8"
-    ],
-    "published_at": "2026-06-16T21:31:57Z",
-    "updated_at": "2026-06-17T17:54:48Z",
-    "github_reviewed_at": "2026-06-17T17:54:46Z",
-    "nvd_published_at": "2026-06-16T19:17:00Z",
-    "withdrawn_at": "2026-06-17T17:54:46Z",
-    "vulnerabilities": [
-      {
-        "package": {
-          "ecosystem": "pip",
-          "name": "openclaw"
-        },
-        "vulnerable_version_range": "< 2026.5.12",
-        "first_patched_version": null,
-        "vulnerable_functions": []
-      }
-    ],
-    "cvss_severities": {
-      "cvss_v3": {
-        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
-        "score": 7.1
-      },
-      "cvss_v4": {
-        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "score": 6.0
-      }
-    },
-    "cwes": [
-      {
-        "cwe_id": "CWE-522",
-        "name": "Insufficiently Protected Credentials"
-      }
-    ],
-    "credits": [],
-    "comments": 0,
-    "cvss": {
-      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
-      "score": 7.1
-    }
-  },
-  {
-    "ghsa_id": "GHSA-6jm4-83g2-35gv",
-    "cve_id": null,
-    "url": "https://api.github.com/advisories/GHSA-6jm4-83g2-35gv",
-    "html_url": "https://github.com/advisories/GHSA-6jm4-83g2-35gv",
-    "summary": "Duplicate Advisory: memory-wiki shared search could miss session visibility checks",
-    "description": "## Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-72fw-cqh5-f324. This link is maintained to preserve external references.\n\n## Original DescriptionOpenClaw before 2026.4.29 contains a session visibility check bypass vulnerability in shared memory search that allows authenticated callers to access memory entries without proper authorization. Attackers can skip session visibility guards on the search path to retrieve memory entries that should not be visible to their session.",
-    "type": "reviewed",
-    "severity": "medium",
-    "repository_advisory_url": null,
-    "source_code_location": "https://github.com/openclaw/openclaw",
-    "identifiers": [
-      {
-        "value": "GHSA-6jm4-83g2-35gv",
-        "type": "GHSA"
-      }
-    ],
-    "references": [
-      "https://github.com/openclaw/openclaw/security/advisories/GHSA-72fw-cqh5-f324",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-53844",
-      "https://www.vulncheck.com/advisories/openclaw-session-visibility-check-bypass-in-shared-memory-search",
-      "https://github.com/advisories/GHSA-6jm4-83g2-35gv"
-    ],
-    "published_at": "2026-06-16T21:31:57Z",
-    "updated_at": "2026-06-18T20:31:27Z",
-    "github_reviewed_at": "2026-06-18T20:31:27Z",
-    "nvd_published_at": "2026-06-16T19:17:01Z",
-    "withdrawn_at": "2026-06-18T20:31:27Z",
-    "vulnerabilities": [
-      {
-        "package": {
-          "ecosystem": "npm",
-          "name": "openclaw"
-        },
-        "vulnerable_version_range": "< 2026.4.29",
-        "first_patched_version": null,
-        "vulnerable_functions": []
-      }
-    ],
-    "cvss_severities": {
-      "cvss_v3": {
-        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-        "score": 6.5
-      },
-      "cvss_v4": {
-        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "score": 6.0
-      }
-    },
-    "cwes": [
-      {
-        "cwe_id": "CWE-862",
-        "name": "Missing Authorization"
-      }
-    ],
-    "credits": [],
-    "comments": 0,
-    "cvss": {
-      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-      "score": 6.5
-    }
-  },
-  {
-    "ghsa_id": "GHSA-6xcg-6q43-rj2v",
-    "cve_id": null,
-    "url": "https://api.github.com/advisories/GHSA-6xcg-6q43-rj2v",
-    "html_url": "https://github.com/advisories/GHSA-6xcg-6q43-rj2v",
-    "summary": "Duplicate Advisory: Exported session HTML could keep unsafe markdown links",
-    "description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of\u00a0GHSA-w9hf-3pp7-pvxv. This link is maintained to preserve external references.\n\n## Original Description\nOpenClaw before 2026.5.12 contains a cross-site scripting vulnerability in exported session HTML that preserves unsafe javascript: and data: links in generated content. Attackers can execute browser-side scripts if a trusted operator opens the exported file and activates a malicious link.",
-    "type": "reviewed",
-    "severity": "low",
-    "repository_advisory_url": null,
-    "source_code_location": "",
-    "identifiers": [
-      {
-        "value": "GHSA-6xcg-6q43-rj2v",
-        "type": "GHSA"
-      }
-    ],
-    "references": [
-      "https://github.com/openclaw/openclaw/security/advisories/GHSA-w9hf-3pp7-pvxv",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-53841",
-      "https://www.vulncheck.com/advisories/openclaw-cross-site-scripting-via-unsafe-markdown-links-in-exported-session-html",
-      "https://github.com/advisories/GHSA-6xcg-6q43-rj2v"
-    ],
-    "published_at": "2026-06-16T21:31:57Z",
-    "updated_at": "2026-06-18T20:14:00Z",
-    "github_reviewed_at": "2026-06-18T20:13:59Z",
-    "nvd_published_at": "2026-06-16T19:17:00Z",
-    "withdrawn_at": "2026-06-18T20:13:59Z",
-    "vulnerabilities": [
-      {
-        "package": {
-          "ecosystem": "npm",
-          "name": "openclaw"
-        },
-        "vulnerable_version_range": "<= 2026.5.7",
-        "first_patched_version": null,
-        "vulnerable_functions": []
-      }
-    ],
-    "cvss_severities": {
-      "cvss_v3": {
-        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-        "score": 6.1
-      },
-      "cvss_v4": {
-        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "score": 2.1
-      }
-    },
-    "cwes": [
-      {
-        "cwe_id": "CWE-83",
-        "name": "Improper Neutralization of Script in Attributes in a Web Page"
-      }
-    ],
-    "credits": [],
-    "comments": 0,
-    "cvss": {
-      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "score": 6.1
-    }
-  },
-  {
-    "ghsa_id": "GHSA-c85p-9pvr-f7f5",
-    "cve_id": null,
-    "url": "https://api.github.com/advisories/GHSA-c85p-9pvr-f7f5",
-    "html_url": "https://github.com/advisories/GHSA-c85p-9pvr-f7f5",
-    "summary": "Duplicate Advisory: OpenClaw: Node pairing reconnection could confuse approval scope state",
-    "description": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-83w9-h5wv-j9xm. This link is maintained to preserve external references.\n\n### Original Description\nOpenClaw before 2026.5.27 contains a state mutation vulnerability in node pairing reconnection that allows paired nodes to confuse approval scope decisions. Attackers can exploit reconnection logic to restore or present broader node authority than intended, potentially bypassing approval restrictions.",
-    "type": "reviewed",
-    "severity": "medium",
-    "repository_advisory_url": null,
-    "source_code_location": "https://github.com/openclaw/openclaw",
-    "identifiers": [
-      {
-        "value": "GHSA-c85p-9pvr-f7f5",
-        "type": "GHSA"
-      }
-    ],
-    "references": [
-      "https://github.com/openclaw/openclaw/security/advisories/GHSA-83w9-h5wv-j9xm",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-53838",
-      "https://www.vulncheck.com/advisories/openclaw-node-pairing-state-mutation-via-reconnection",
-      "https://github.com/advisories/GHSA-c85p-9pvr-f7f5"
-    ],
-    "published_at": "2026-06-13T00:34:33Z",
-    "updated_at": "2026-08-25T16:39:53Z",
-    "github_reviewed_at": "2026-08-25T16:39:49Z",
-    "nvd_published_at": "2026-06-12T22:16:55Z",
-    "withdrawn_at": "2026-08-25T16:39:49Z",
-    "vulnerabilities": [
-      {
-        "package": {
-          "ecosystem": "npm",
-          "name": "openclaw"
-        },
-        "vulnerable_version_range": "< 2026.5.27",
-        "first_patched_version": "2026.5.27",
-        "vulnerable_functions": []
-      }
-    ],
-    "cvss_severities": {
-      "cvss_v3": {
-        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-        "score": 9.8
-      },
-      "cvss_v4": {
-        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "score": 6.0
-      }
-    },
-    "cwes": [
-      {
-        "cwe_id": "CWE-367",
-        "name": "Time-of-check Time-of-use (TOCTOU) Race Condition"
-      }
-    ],
-    "credits": [],
-    "comments": 0,
-    "cvss": {
-      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "score": 9.8
-    }
-  },
-  {
-    "ghsa_id": "GHSA-chqm-wxm2-w73w",
-    "cve_id": null,
-    "url": "https://api.github.com/advisories/GHSA-chqm-wxm2-w73w",
-    "html_url": "https://github.com/advisories/GHSA-chqm-wxm2-w73w",
-    "summary": "Duplicate Advisory: OpenClaw: Mattermost handlers could fall open when channel type was missing",
-    "description": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-gp79-m99v-gjmh. This link is maintained to preserve external references.\n\n### Original Description\nOpenClaw before 2026.5.6 contains an improper access control vulnerability in Mattermost event handlers that fails to validate channel type metadata. Attackers can bypass intended DM policy decisions by sending crafted Mattermost events missing channel type information to process restricted content.",
-    "type": "reviewed",
-    "severity": "medium",
-    "repository_advisory_url": null,
-    "source_code_location": "https://github.com/openclaw/openclaw",
-    "identifiers": [
-      {
-        "value": "GHSA-chqm-wxm2-w73w",
-        "type": "GHSA"
-      }
-    ],
-    "references": [
-      "https://github.com/openclaw/openclaw/security/advisories/GHSA-gp79-m99v-gjmh",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-53837",
-      "https://www.vulncheck.com/advisories/openclaw-missing-channel-type-validation-in-mattermost-event-handlers",
-      "https://github.com/advisories/GHSA-chqm-wxm2-w73w"
-    ],
-    "published_at": "2026-06-13T00:34:33Z",
-    "updated_at": "2026-08-28T15:53:22Z",
-    "github_reviewed_at": "2026-08-28T15:53:21Z",
-    "nvd_published_at": "2026-06-12T22:16:55Z",
-    "withdrawn_at": "2026-08-28T15:53:21Z",
-    "vulnerabilities": [
-      {
-        "package": {
-          "ecosystem": "npm",
-          "name": "openclaw"
-        },
-        "vulnerable_version_range": "< 2026.5.6",
-        "first_patched_version": "2026.5.6",
-        "vulnerable_functions": []
-      }
-    ],
-    "cvss_severities": {
-      "cvss_v3": {
-        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
-        "score": 3.7
-      },
-      "cvss_v4": {
-        "vector_string": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
-        "score": 6.3
-      }
-    },
-    "cwes": [
-      {
-        "cwe_id": "CWE-636",
-        "name": "Not Failing Securely"
-      }
-    ],
-    "credits": [],
-    "comments": 0,
-    "cvss": {
-      "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "score": 3.7
-    }
-  },
-  {
-    "ghsa_id": "GHSA-ffhm-8fwq-7q27",
-    "cve_id": null,
-    "url": "https://api.github.com/advisories/GHSA-ffhm-8fwq-7q27",
-    "html_url": "https://github.com/advisories/GHSA-ffhm-8fwq-7q27",
-    "summary": "Duplicate Advisory: OpenClaw: PowerShell encoded-command aliases could miss exec allowlist checks",
-    "description": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-j472-gf56-x589. This link is maintained to preserve external references.\n\n### Original Description\nOpenClaw before 2026.5.12 contains an allowlist bypass vulnerability in PowerShell encoded-command handling that allows attackers to execute encoded commands using abbreviated flag aliases not recognized by the allowlist parser. Remote authenticated operators can bypass execution allowlist checks by using unrecognized encoded-command alias forms to execute arbitrary PowerShell content.",
-    "type": "reviewed",
-    "severity": "high",
-    "repository_advisory_url": null,
-    "source_code_location": "",
-    "identifiers": [
-      {
-        "value": "GHSA-ffhm-8fwq-7q27",
-        "type": "GHSA"
-      }
-    ],
-    "references": [
-      "https://github.com/openclaw/openclaw/security/advisories/GHSA-j472-gf56-x589",
-      "https://nvd.nist.gov/vuln/detail/CVE-2026-53836",
-      "https://www.vulncheck.com/advisories/openclaw-allowlist-bypass-via-powershell-encoded-command-aliases",
-      "https://github.com/advisories/GHSA-ffhm-8fwq-7q27"
-    ],
-    "published_at": "2026-06-13T00:34:32Z",
-    "updated_at": "2026-08-25T16:39:18Z",
-    "github_reviewed_at": "2026-08-25T16:39:17Z",
-    "nvd_published_at": "2026-06-12T22:16:55Z",
-    "withdrawn_at": "2026-08-25T16:39:17Z",
-    "vulnerabilities": [
-      {
-        "package": {
-          "ecosystem": "npm",
-          "name": "openclaw"
-        },
-        "vulnerable_version_range": "< 2026.5.12",
-        "first_patched_version": "2026.5.12",
-        "vulnerable_functions": []
-      }
-    ],
-    "cvss_severities": {
-      "cvss_v3": {
-        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-        "score": 8.8
-      },
-      "cvss_v4": {
-        "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-        "score": 8.7
-      }
-    },
-    "cwes": [
-      {
-        "cwe_id": "CWE-184",
-        "name": "Incomplete List of Disallowed Inputs"
-      }
-    ],
-    "credits": [],
-    "comments": 0,
-    "cvss": {
-      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "score": 8.8
     }
   },
   {

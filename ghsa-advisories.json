@@ -1,5 +1,156 @@
 [
   {
+    "ghsa_id": "GHSA-4pqj-3c56-5fqq",
+    "cve_id": "CVE-2026-59261",
+    "severity": "high",
+    "title": "OpenClaw : Workspace dotenv files could override provider credentials",
+    "published": "2026-12-22",
+    "html_url": "https://github.com/advisories/GHSA-4pqj-3c56-5fqq",
+    "packages": [
+      "npm/openclaw"
+    ],
+    "affected_versions": [
+      "< 2026.5.28"
+    ],
+    "fixed_versions": [
+      "2026.5.28"
+    ],
+    "fixed_version": "2026.5.28",
+    "cwes": [
+      "CWE-184",
+      "CWE-200"
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-crg9-c62w-j2p5",
+    "cve_id": "CVE-2026-100597",
+    "severity": "high",
+    "title": "OpenClaw : OpenShell filesystem mutations could race path validation",
+    "published": "2026-12-22",
+    "html_url": "https://github.com/advisories/GHSA-crg9-c62w-j2p5",
+    "packages": [
+      "npm/openclaw"
+    ],
+    "affected_versions": [
+      "< 2026.7.1"
+    ],
+    "fixed_versions": [
+      "2026.7.1"
+    ],
+    "fixed_version": "2026.7.1",
+    "cwes": [
+      "CWE-367"
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-q9j5-4xr6-xqqw",
+    "cve_id": "CVE-2026-100593",
+    "severity": "medium",
+    "title": "OpenClaw: Group activation changes could omit owner authorization",
+    "published": "2026-12-22",
+    "html_url": "https://github.com/advisories/GHSA-q9j5-4xr6-xqqw",
+    "packages": [
+      "npm/openclaw"
+    ],
+    "affected_versions": [
+      "< 2026.7.1"
+    ],
+    "fixed_versions": [
+      "2026.7.1"
+    ],
+    "fixed_version": "2026.7.1",
+    "cwes": [
+      "CWE-862"
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-8xxh-v4vc-qvm4",
+    "cve_id": "CVE-2026-100580",
+    "severity": "high",
+    "title": "OpenClaw : Cron tool could accept mixed-case command payloads",
+    "published": "2026-12-22",
+    "html_url": "https://github.com/advisories/GHSA-8xxh-v4vc-qvm4",
+    "packages": [
+      "npm/openclaw"
+    ],
+    "affected_versions": [
+      "< 2026.7.1"
+    ],
+    "fixed_versions": [
+      "2026.7.1"
+    ],
+    "fixed_version": "2026.7.1",
+    "cwes": [
+      "CWE-178",
+      "CWE-863"
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-4wvr-f35r-f8w4",
+    "cve_id": "CVE-2026-100579",
+    "severity": "high",
+    "title": "OpenClaw : message.action could trust spoofed requester provenance",
+    "published": "2026-12-22",
+    "html_url": "https://github.com/advisories/GHSA-4wvr-f35r-f8w4",
+    "packages": [
+      "npm/openclaw"
+    ],
+    "affected_versions": [
+      "< 2026.7.1"
+    ],
+    "fixed_versions": [
+      "2026.7.1"
+    ],
+    "fixed_version": "2026.7.1",
+    "cwes": [
+      "CWE-639",
+      "CWE-863"
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-72p2-79fg-pvph",
+    "cve_id": "CVE-2026-100574",
+    "severity": "medium",
+    "title": "OpenClaw: Trusted-host DNS checks could admit unspecified addresses",
+    "published": "2026-12-22",
+    "html_url": "https://github.com/advisories/GHSA-72p2-79fg-pvph",
+    "packages": [
+      "npm/openclaw"
+    ],
+    "affected_versions": [
+      "< 2026.8.1"
+    ],
+    "fixed_versions": [
+      "2026.8.1"
+    ],
+    "fixed_version": "2026.8.1",
+    "cwes": [
+      "CWE-918"
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-5mrc-77hj-xjxv",
+    "cve_id": "CVE-2026-100570",
+    "severity": "high",
+    "title": "OpenClaw: Workspace Cloud SDK arguments could execute code during Gmail setup",
+    "published": "2026-12-22",
+    "html_url": "https://github.com/advisories/GHSA-5mrc-77hj-xjxv",
+    "packages": [
+      "npm/openclaw"
+    ],
+    "affected_versions": [
+      ">= 2026.3.28, < 2026.8.1"
+    ],
+    "fixed_versions": [
+      "2026.8.1"
+    ],
+    "fixed_version": "2026.8.1",
+    "cwes": [
+      "CWE-88",
+      "CWE-94"
+    ]
+  },
+  {
     "ghsa_id": "GHSA-3x84-qq85-fj65",
     "cve_id": "CVE-2026-62197",
     "severity": "medium",
@@ -22,6 +173,120 @@
     ]
   },
   {
+    "ghsa_id": "GHSA-6c5g-hrqv-57wr",
+    "cve_id": null,
+    "severity": "high",
+    "title": "Duplicate Advisory: OpenClaw OpenShell file-system bridge contains TOCTOU races in local mirror operations",
+    "published": "2026-09-26",
+    "html_url": "https://github.com/advisories/GHSA-6c5g-hrqv-57wr",
+    "packages": [
+      "npm/openclaw"
+    ],
+    "affected_versions": [
+      "< 2026.7.1"
+    ],
+    "fixed_versions": [],
+    "fixed_version": "",
+    "cwes": [
+      "CWE-367"
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-hh5c-9248-jvc5",
+    "cve_id": null,
+    "severity": "medium",
+    "title": "Duplicate Advisory: OpenClaw group activation changes insufficiently restrict privileged policy updates",
+    "published": "2026-09-26",
+    "html_url": "https://github.com/advisories/GHSA-hh5c-9248-jvc5",
+    "packages": [
+      "npm/openclaw"
+    ],
+    "affected_versions": [
+      "< 2026.7.1"
+    ],
+    "fixed_versions": [],
+    "fixed_version": "",
+    "cwes": [
+      "CWE-862"
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-mq3g-mch3-5cqc",
+    "cve_id": null,
+    "severity": "high",
+    "title": "Duplicate Advisory: OpenClaw cron tool shell-execution guard can be bypassed with mixed-case payload kinds",
+    "published": "2026-09-26",
+    "html_url": "https://github.com/advisories/GHSA-mq3g-mch3-5cqc",
+    "packages": [
+      "npm/openclaw"
+    ],
+    "affected_versions": [
+      "< 2026.7.1"
+    ],
+    "fixed_versions": [],
+    "fixed_version": "",
+    "cwes": [
+      "CWE-178"
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-6462-h5cx-j55p",
+    "cve_id": null,
+    "severity": "high",
+    "title": "Duplicate Advisory:OpenClaw Gateway message.action requesters could spoof privileged sender identities on some channels",
+    "published": "2026-09-26",
+    "html_url": "https://github.com/advisories/GHSA-6462-h5cx-j55p",
+    "packages": [
+      "npm/openclaw"
+    ],
+    "affected_versions": [
+      "< 2026.7.1"
+    ],
+    "fixed_versions": [],
+    "fixed_version": "",
+    "cwes": [
+      "CWE-639"
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-g53g-fv6q-g8f9",
+    "cve_id": null,
+    "severity": "high",
+    "title": "Duplicate Advisory: OpenClaw Gmail setup inherits workspace-controlled gcloud Python arguments",
+    "published": "2026-09-26",
+    "html_url": "https://github.com/advisories/GHSA-g53g-fv6q-g8f9",
+    "packages": [
+      "npm/openclaw"
+    ],
+    "affected_versions": [
+      ">= 2026.3.28, < 2026.8.1"
+    ],
+    "fixed_versions": [],
+    "fixed_version": "",
+    "cwes": [
+      "CWE-88"
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-97x7-r22f-j42v",
+    "cve_id": null,
+    "severity": "high",
+    "title": "Duplicate Advisory: OpenClaw trusted-host SSRF protection accepts unspecified DNS results",
+    "published": "2026-09-26",
+    "html_url": "https://github.com/advisories/GHSA-97x7-r22f-j42v",
+    "packages": [
+      "npm/openclaw"
+    ],
+    "affected_versions": [
+      "< 2026.8.1"
+    ],
+    "fixed_versions": [],
+    "fixed_version": "",
+    "cwes": [
+      "CWE-918"
+    ]
+  },
+  {
     "ghsa_id": "GHSA-jw7v-5mp7-ghgm",
     "cve_id": null,
     "severity": "medium",
@@ -40,6 +305,26 @@
     "fixed_version": "2026.6.6",
     "cwes": [
       "CWE-918"
+    ]
+  },
+  {
+    "ghsa_id": "GHSA-rwrg-63c8-2784",
+    "cve_id": null,
+    "severity": "high",
+    "title": "Duplicate Advisory: OpenClaw workspace .env loading permits provider credential injection",
+    "published": "2026-07-08",
+    "html_url": "https://github.com/advisories/GHSA-rwrg-63c8-2784",
+    "packages": [
+      "npm/openclaw"
+    ],
+    "affected_versions": [
+      "< 2026.5.28"
+    ],
+    "fixed_versions": [],
+    "fixed_version": "",
+    "cwes": [
+      "CWE-184",
+      "CWE-522"
     ]
   },
   {
@@ -1806,278 +2091,6 @@
     "fixed_version": "",
     "cwes": [
       "CWE-426"
-    ]
-  },
-  {
-    "ghsa_id": "GHSA-r7vv-6763-m739",
-    "cve_id": null,
-    "severity": "low",
-    "title": "Duplicate Advisory: Skill-command dispatch could skip before-tool-call hooks",
-    "published": "2026-06-16",
-    "html_url": "https://github.com/advisories/GHSA-r7vv-6763-m739",
-    "packages": [
-      "npm/openclaw"
-    ],
-    "affected_versions": [
-      "<= 2026.5.5"
-    ],
-    "fixed_versions": [],
-    "fixed_version": "",
-    "cwes": [
-      "CWE-693"
-    ]
-  },
-  {
-    "ghsa_id": "GHSA-c8w7-9w9h-x69q",
-    "cve_id": null,
-    "severity": "medium",
-    "title": "Duplicate Advisory: Slack reaction events could ignore reaction notification settings",
-    "published": "2026-06-16",
-    "html_url": "https://github.com/advisories/GHSA-c8w7-9w9h-x69q",
-    "packages": [
-      "npm/openclaw"
-    ],
-    "affected_versions": [
-      "<= 2026.5.7"
-    ],
-    "fixed_versions": [],
-    "fixed_version": "",
-    "cwes": [
-      "CWE-862"
-    ]
-  },
-  {
-    "ghsa_id": "GHSA-p44v-rx83-vjp4",
-    "cve_id": null,
-    "severity": "high",
-    "title": "Duplicate Advisory: Discord allowFrom could bind to mutable display names",
-    "published": "2026-06-16",
-    "html_url": "https://github.com/advisories/GHSA-p44v-rx83-vjp4",
-    "packages": [
-      "npm/openclaw"
-    ],
-    "affected_versions": [
-      "<= 2026.5.6"
-    ],
-    "fixed_versions": [],
-    "fixed_version": "",
-    "cwes": [
-      "CWE-290"
-    ]
-  },
-  {
-    "ghsa_id": "GHSA-gw2c-6hcg-5g52",
-    "cve_id": null,
-    "severity": "medium",
-    "title": "Duplicate Advisory: Focus command could miss controlScope enforcement",
-    "published": "2026-06-16",
-    "html_url": "https://github.com/advisories/GHSA-gw2c-6hcg-5g52",
-    "packages": [
-      "npm/openclaw"
-    ],
-    "affected_versions": [
-      "<= 2026.4.24"
-    ],
-    "fixed_versions": [],
-    "fixed_version": "",
-    "cwes": [
-      "CWE-862"
-    ]
-  },
-  {
-    "ghsa_id": "GHSA-wrr6-p5r6-474m",
-    "cve_id": null,
-    "severity": "low",
-    "title": "Duplicate Advisory: Exec allowlist could miss side effects from transparent command wrappers",
-    "published": "2026-06-16",
-    "html_url": "https://github.com/advisories/GHSA-wrr6-p5r6-474m",
-    "packages": [
-      "npm/openclaw"
-    ],
-    "affected_versions": [
-      "<= 2026.5.22"
-    ],
-    "fixed_versions": [],
-    "fixed_version": "",
-    "cwes": [
-      "CWE-184"
-    ]
-  },
-  {
-    "ghsa_id": "GHSA-58wc-8wrv-xp9j",
-    "cve_id": null,
-    "severity": "medium",
-    "title": "Duplicate Advisory: Active Memory write scope could mutate global config",
-    "published": "2026-06-16",
-    "html_url": "https://github.com/advisories/GHSA-58wc-8wrv-xp9j",
-    "packages": [
-      "npm/openclaw"
-    ],
-    "affected_versions": [
-      "<= 2026.5.5"
-    ],
-    "fixed_versions": [],
-    "fixed_version": "",
-    "cwes": [
-      "CWE-266"
-    ]
-  },
-  {
-    "ghsa_id": "GHSA-9fr2-p65v-gqxq",
-    "cve_id": null,
-    "severity": "high",
-    "title": "Duplicate Advisory: Workspace .env CLOUDSDK_PYTHON could influence Gmail setup gcloud execution",
-    "published": "2026-06-16",
-    "html_url": "https://github.com/advisories/GHSA-9fr2-p65v-gqxq",
-    "packages": [
-      "pip/openclaw"
-    ],
-    "affected_versions": [
-      "< 2026.5.2"
-    ],
-    "fixed_versions": [],
-    "fixed_version": "",
-    "cwes": [
-      "CWE-426"
-    ]
-  },
-  {
-    "ghsa_id": "GHSA-wrmq-9fc4-gwwj",
-    "cve_id": null,
-    "severity": "high",
-    "title": "Duplicate Advisory: Pairing-scoped device session could restore revoked node token authority",
-    "published": "2026-06-16",
-    "html_url": "https://github.com/advisories/GHSA-wrmq-9fc4-gwwj",
-    "packages": [
-      "npm/openclaw"
-    ],
-    "affected_versions": [
-      "< 2026.5.26"
-    ],
-    "fixed_versions": [],
-    "fixed_version": "",
-    "cwes": [
-      "CWE-613"
-    ]
-  },
-  {
-    "ghsa_id": "GHSA-x7cf-6gp3-q5f8",
-    "cve_id": null,
-    "severity": "medium",
-    "title": "Duplicate Advisory: MCP Streamable HTTP redirects could forward configured custom headers to another origin",
-    "published": "2026-06-16",
-    "html_url": "https://github.com/advisories/GHSA-x7cf-6gp3-q5f8",
-    "packages": [
-      "pip/openclaw"
-    ],
-    "affected_versions": [
-      "< 2026.5.12"
-    ],
-    "fixed_versions": [],
-    "fixed_version": "",
-    "cwes": [
-      "CWE-522"
-    ]
-  },
-  {
-    "ghsa_id": "GHSA-6jm4-83g2-35gv",
-    "cve_id": null,
-    "severity": "medium",
-    "title": "Duplicate Advisory: memory-wiki shared search could miss session visibility checks",
-    "published": "2026-06-16",
-    "html_url": "https://github.com/advisories/GHSA-6jm4-83g2-35gv",
-    "packages": [
-      "npm/openclaw"
-    ],
-    "affected_versions": [
-      "< 2026.4.29"
-    ],
-    "fixed_versions": [],
-    "fixed_version": "",
-    "cwes": [
-      "CWE-862"
-    ]
-  },
-  {
-    "ghsa_id": "GHSA-6xcg-6q43-rj2v",
-    "cve_id": null,
-    "severity": "low",
-    "title": "Duplicate Advisory: Exported session HTML could keep unsafe markdown links",
-    "published": "2026-06-16",
-    "html_url": "https://github.com/advisories/GHSA-6xcg-6q43-rj2v",
-    "packages": [
-      "npm/openclaw"
-    ],
-    "affected_versions": [
-      "<= 2026.5.7"
-    ],
-    "fixed_versions": [],
-    "fixed_version": "",
-    "cwes": [
-      "CWE-83"
-    ]
-  },
-  {
-    "ghsa_id": "GHSA-c85p-9pvr-f7f5",
-    "cve_id": null,
-    "severity": "medium",
-    "title": "Duplicate Advisory: OpenClaw: Node pairing reconnection could confuse approval scope state",
-    "published": "2026-06-13",
-    "html_url": "https://github.com/advisories/GHSA-c85p-9pvr-f7f5",
-    "packages": [
-      "npm/openclaw"
-    ],
-    "affected_versions": [
-      "< 2026.5.27"
-    ],
-    "fixed_versions": [
-      "2026.5.27"
-    ],
-    "fixed_version": "2026.5.27",
-    "cwes": [
-      "CWE-367"
-    ]
-  },
-  {
-    "ghsa_id": "GHSA-chqm-wxm2-w73w",
-    "cve_id": null,
-    "severity": "medium",
-    "title": "Duplicate Advisory: OpenClaw: Mattermost handlers could fall open when channel type was missing",
-    "published": "2026-06-13",
-    "html_url": "https://github.com/advisories/GHSA-chqm-wxm2-w73w",
-    "packages": [
-      "npm/openclaw"
-    ],
-    "affected_versions": [
-      "< 2026.5.6"
-    ],
-    "fixed_versions": [
-      "2026.5.6"
-    ],
-    "fixed_version": "2026.5.6",
-    "cwes": [
-      "CWE-636"
-    ]
-  },
-  {
-    "ghsa_id": "GHSA-ffhm-8fwq-7q27",
-    "cve_id": null,
-    "severity": "high",
-    "title": "Duplicate Advisory: OpenClaw: PowerShell encoded-command aliases could miss exec allowlist checks",
-    "published": "2026-06-13",
-    "html_url": "https://github.com/advisories/GHSA-ffhm-8fwq-7q27",
-    "packages": [
-      "npm/openclaw"
-    ],
-    "affected_versions": [
-      "< 2026.5.12"
-    ],
-    "fixed_versions": [
-      "2026.5.12"
-    ],
-    "fixed_version": "2026.5.12",
-    "cwes": [
-      "CWE-184"
     ]
   },
   {

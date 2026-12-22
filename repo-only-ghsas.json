@@ -42,13 +42,6 @@
     "html_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-4r25-35qc-fr6j"
   },
   {
-    "ghsa_id": "GHSA-4wvr-f35r-f8w4",
-    "severity": "HIGH",
-    "title": "message.action could trust spoofed requester provenance",
-    "published": "2026-09-11",
-    "html_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-4wvr-f35r-f8w4"
-  },
-  {
     "ghsa_id": "GHSA-52xj-c9p8-78cv",
     "severity": "HIGH",
     "title": "MCP loopback could expose owner-only tools to non-owner runs",
@@ -68,13 +61,6 @@
     "title": "Slack group DMs could skip sender allowlists",
     "published": "2026-09-11",
     "html_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-58qx-6m8p-wh2j"
-  },
-  {
-    "ghsa_id": "GHSA-5mrc-77hj-xjxv",
-    "severity": "HIGH",
-    "title": "Workspace Cloud SDK arguments could execute code during Gmail setup",
-    "published": "2026-09-11",
-    "html_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-5mrc-77hj-xjxv"
   },
   {
     "ghsa_id": "GHSA-62qm-6fjj-6g23",
@@ -103,13 +89,6 @@
     "title": "Plugin install commands could allow non-owner persistence",
     "published": "2026-06-30",
     "html_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-7vrr-rp4x-4g76"
-  },
-  {
-    "ghsa_id": "GHSA-8xxh-v4vc-qvm4",
-    "severity": "HIGH",
-    "title": "Cron tool could accept mixed-case command payloads",
-    "published": "2026-09-11",
-    "html_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-8xxh-v4vc-qvm4"
   },
   {
     "ghsa_id": "GHSA-9969-8g9h-rxwm",
@@ -159,13 +138,6 @@
     "title": "Synology file delivery could lose DNS pinning",
     "published": "2026-09-11",
     "html_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-cf95-m4jv-59rc"
-  },
-  {
-    "ghsa_id": "GHSA-crg9-c62w-j2p5",
-    "severity": "HIGH",
-    "title": "OpenShell filesystem mutations could race path validation",
-    "published": "2026-09-11",
-    "html_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-crg9-c62w-j2p5"
   },
   {
     "ghsa_id": "GHSA-f6p7-6326-vf7v",
@@ -441,13 +413,6 @@
     "html_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-66hm-hxq3-5pfh"
   },
   {
-    "ghsa_id": "GHSA-72p2-79fg-pvph",
-    "severity": "MEDIUM",
-    "title": "Trusted-host DNS checks could admit unspecified addresses",
-    "published": "2026-09-11",
-    "html_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-72p2-79fg-pvph"
-  },
-  {
     "ghsa_id": "GHSA-7jfq-rmfm-29wp",
     "severity": "MEDIUM",
     "title": "File-transfer approvals could widen durable authority",
@@ -558,13 +523,6 @@
     "title": "Workspace endpoint override could expose Azure Speech credentials",
     "published": "2026-09-11",
     "html_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-pfrw-r5vr-89hw"
-  },
-  {
-    "ghsa_id": "GHSA-q9j5-4xr6-xqqw",
-    "severity": "MEDIUM",
-    "title": "Group activation changes could omit owner authorization",
-    "published": "2026-09-11",
-    "html_url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-q9j5-4xr6-xqqw"
   },
   {
     "ghsa_id": "GHSA-rgjw-6v73-php6",
