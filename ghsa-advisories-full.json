@@ -97,8 +97,8 @@
       "score": 7.1
     },
     "epss": {
-      "percentage": 0.00192,
-      "percentile": 0.09333
+      "percentage": 0.00193,
+      "percentile": 0.08928
     }
   },
   {
@@ -6393,7 +6393,7 @@
     },
     "epss": {
       "percentage": 0.00267,
-      "percentile": 0.19574
+      "percentile": 0.19485
     }
   },
   {
@@ -8752,7 +8752,7 @@
     },
     "epss": {
       "percentage": 0.00246,
-      "percentile": 0.16541
+      "percentile": 0.16431
     }
   },
   {
@@ -10060,7 +10060,7 @@
     },
     "epss": {
       "percentage": 0.00352,
-      "percentile": 0.30543
+      "percentile": 0.30462
     }
   },
   {
