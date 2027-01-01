@@ -3,7 +3,7 @@
 > Complete listing of all 205 security advisories tracked for [OpenClaw](https://github.com/openclaw/openclaw).
 > For the summary dashboard, see the [main README](README.md).
 
-<sub>Last updated: 2026-12-31 23:17 UTC</sub>
+<sub>Last updated: 2027-01-01 05:58 UTC</sub>
 
 ---
 
